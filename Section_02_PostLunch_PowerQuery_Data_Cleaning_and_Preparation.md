@@ -478,19 +478,18 @@ D. Duplicate rows never occur in CSV files <br>
 
 </details>
 
-### 🔴 Q6. How many rows remain after exact duplicate rows are removed from the practice HR dataset?
-
-A. 1,480 <br>
-B. 1,473 <br>
-C. 1,500 <br>
-D. 1,470 <br>
+### 🔴 Q6. What is the primary purpose of Power Query in Microsoft Power BI?
+A. To create interactive dashboards and visual reports. <br>
+B. To clean, transform, and prepare data before loading it into Power BI. <br>
+C. To create relationships between different tables. <br>
+D. To write DAX measures and calculated columns. <br>
 
 <details>
 <summary><b>Answer & Explanation</b></summary>
 
-**Answer: B. 1,473**
+**Answer: B. To clean, transform, and prepare data before loading it into Power BI.**
 
-**Explanation:** The source has 1,480 rows and seven exact duplicate rows are removed.
+**Explanation:** Power Query is used for Data Cleaning and Data Preparation.
 
 </details>
 
