@@ -1,6 +1,6 @@
 # Module 04 · Quality tests and deviations
 
-*Nirvaan Pharma Ltd · Integrated Pharmaceutical Manufacturing Analytics · Power BI · Version 2.0*
+*Nirvaan Pharma Ltd · Integrated Pharmaceutical Manufacturing Analytics · Power BI · Version 2.1*
 
 ## 🎯 Distinguish test results from deviation cases
 
@@ -23,6 +23,16 @@ CALCULATE([Test Count], FactQualityTest[ResultStatus] = "OOS")
 ```
 
 Format Pass Rate % as a percentage with two decimals. Every recorded test, including a retest, contributes one row. Use the rate on a card with all result statuses in scope.
+
+<!-- INFOGRAPHIC PLACEHOLDER 04.01 | Infographics/Module04_01.png -->
+
+**📊 Infographic 04.01 — Individual tests and all-pass batches**
+
+![Individual tests and all-pass batches](Infographics/Module04_01.png)
+
+*Compare the denominators. How does a single failed test affect the result for its batch?*
+
+<!-- END INFOGRAPHIC 04.01 -->
 
 In `FactBatchDeviation`, add these measures.
 
@@ -49,6 +59,16 @@ CALCULATE(
 ```
 
 Create a temporary matrix with `DimDate[FiscalYear]` as rows, Deviation Count and Closed Deviations as values. **FY2025-26** shows **140 reported** and **129 closed**. Some closures relate to earlier cases. Their difference alone cannot tell you how many cases remain open. Remove the matrix after checking.
+
+<!-- INFOGRAPHIC PLACEHOLDER 04.02 | Infographics/Module04_02.png -->
+
+**📊 Infographic 04.02 — Reported cases, closures and open deviations**
+
+![Reported cases, closures and open deviations](Infographics/Module04_02.png)
+
+*Locate the 28 closures from earlier reports. Why does subtracting closures from reports give a different result from the open count?*
+
+<!-- END INFOGRAPHIC 04.02 -->
 
 ## 2. Build the Quality page
 
@@ -93,4 +113,4 @@ Select **Verna Oncology Facility** and confirm **1,322 tests**. Identify a test 
 
 ---
 
-[Project guide](README_v2.0.md) → [Equipment and downtime](Module-05_Equipment_and_Downtime_v2.0.md)
+[Project guide](README_v2.1.md) → [Equipment and downtime](Module-05_Equipment_and_Downtime_v2.1.md)

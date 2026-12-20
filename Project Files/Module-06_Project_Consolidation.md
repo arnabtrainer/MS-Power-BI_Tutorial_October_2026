@@ -1,6 +1,6 @@
 # Module 06 · Connect and test the report
 
-*Nirvaan Pharma Ltd · Integrated Pharmaceutical Manufacturing Analytics · Power BI · Version 2.0*
+*Nirvaan Pharma Ltd · Integrated Pharmaceutical Manufacturing Analytics · Power BI · Version 2.1*
 
 ## 🎯 Turn four pages into one report
 
@@ -24,6 +24,16 @@ Make plant comparisons consistent, add a path from production to quality and ver
 2. On **Production**, right-click a product name in the matrix, such as **Gemtaxa 1 g**, and choose **Drill through → Quality**. Confirm the product in the drill-through filter and check the test count.
 3. Use **Ctrl+click** on Back. Reopen Quality and clear any remaining product filter before reviewing all products. If the drill-through choice was missing, confirm both pages use the same DimProduct field.
 
+<!-- INFOGRAPHIC PLACEHOLDER 06.01 | Infographics/Module06_01.png -->
+
+**📊 Infographic 06.01 — From a production metric to quality results**
+
+![From a production metric to quality results](Infographics/Module06_01.png)
+
+*Follow Gemtaxa 1 g from the production matrix to the Quality page. Which field carries the product selection?*
+
+<!-- END INFOGRAPHIC 06.01 -->
+
 ## 3. Test a plant role in Desktop
 
 A slicer lets you choose what to view. A row-level security role limits which rows are returned when the role applies.
@@ -44,6 +54,16 @@ A slicer lets you choose what to view. A row-level security role limits which ro
 | Quality · test count | 1,322 | 7,484 |
 | Downtime · stop events | 782 | 4,661 |
 
+<!-- INFOGRAPHIC PLACEHOLDER 06.02 | Infographics/Module06_02.png -->
+
+**📊 Infographic 06.02 — Verna role checks across four pages**
+
+![Verna role checks across four pages](Infographics/Module06_02.png)
+
+*Compare all four totals before and after applying Verna_Review. Which plant remains available in the slicer?*
+
+<!-- END INFOGRAPHIC 06.02 -->
+
 ## ✅ Finish your report
 
 - Clear temporary filters, keep the snapshot selected, check navigation and save `Nirvaan_Operations_v2.pbix`.
@@ -52,4 +72,4 @@ A slicer lets you choose what to view. A row-level security role limits which ro
 
 ---
 
-[Project guide](README_v2.0.md) → [Self-assessment](MCQs_and_Assessment_v2.0.md)
+[Project guide](README_v2.1.md) → [Self-assessment](MCQs_and_Assessment_v2.1.md)

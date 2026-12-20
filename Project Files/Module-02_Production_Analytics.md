@@ -1,6 +1,6 @@
 # Module 02 · Production performance
 
-*Nirvaan Pharma Ltd · Integrated Pharmaceutical Manufacturing Analytics · Power BI · Version 2.0*
+*Nirvaan Pharma Ltd · Integrated Pharmaceutical Manufacturing Analytics · Power BI · Version 2.1*
 
 ## 🎯 Compare production with the Annual Operating Plan
 
@@ -42,6 +42,16 @@ AOP Achievement % = DIVIDE([Produced Units], [AOP Units])
 
 Add `DimDate[FiscalYear]` to **Filters on this page**. Select **FY2023-24, FY2024-25 and FY2025-26**. Keep that filter in place. The plan ends in March 2026. The extra 3,401 units on 1 April 2026 belong outside this comparison. Use fields from the shared dimensions for all comparisons. A daily view would place the monthly plan on the first day.
 
+<!-- INFOGRAPHIC PLACEHOLDER 02.01 | Infographics/Module02_01.png -->
+
+**📊 Infographic 02.01 — Annual Operating Plan versus actual output**
+
+![Annual Operating Plan versus actual output](Infographics/Module02_01.png)
+
+*Compare the three annual variances. Which financial year accounts for the largest shortfall?*
+
+<!-- END INFOGRAPHIC 02.01 -->
+
 ## 3. Compare years and release dates
 
 In `FactProduction`, add the following measures. The fiscal calculation uses the selected year's first day through the last visible date. Evaluate it for one financial year at a time.
@@ -73,6 +83,16 @@ CALCULATE(
 
 A release key of −1 indicates no valid release date. The release measure follows release dates while Produced Units follows manufacture dates. The same period can cover different batches.
 
+<!-- INFOGRAPHIC PLACEHOLDER 02.02 | Infographics/Module02_02.png -->
+
+**📊 Infographic 02.02 — Monthly growth and fiscal year-to-date output**
+
+![Monthly growth and fiscal year-to-date output](Infographics/Module02_02.png)
+
+*Compare March with the full financial year. Why can March improve while annual output falls?*
+
+<!-- END INFOGRAPHIC 02.02 -->
+
 ## 4. Build the page
 
 | Visual | Setup |
@@ -96,4 +116,4 @@ A strong March can coexist with a decline for the full year. Select **Oncology**
 
 ---
 
-[Project guide](README_v2.0.md) → [Inventory and expiry](Module-03_Inventory_and_Expiry_v2.0.md)
+[Project guide](README_v2.1.md) → [Inventory and expiry](Module-03_Inventory_and_Expiry_v2.1.md)

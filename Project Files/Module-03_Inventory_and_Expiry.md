@@ -1,10 +1,20 @@
 # Module 03 · Inventory and expiry
 
-*Nirvaan Pharma Ltd · Integrated Pharmaceutical Manufacturing Analytics · Power BI · Version 2.0*
+*Nirvaan Pharma Ltd · Integrated Pharmaceutical Manufacturing Analytics · Power BI · Version 2.1*
 
 ## 🎯 Find stock that needs an expiry review
 
 Inventory is a balance. If the same 100 units remain at two month ends, adding the snapshots would show 200. Use one snapshot and evaluate expiry against that historical date so your result remains reproducible.
+
+<!-- INFOGRAPHIC PLACEHOLDER 03.01 | Infographics/Module03_01.png -->
+
+**📊 Infographic 03.01 — One snapshot per closing balance**
+
+![One snapshot per closing balance](Infographics/Module03_01.png)
+
+*Follow the three month-end balances. Which figure answers how much stock remained on 31 March?*
+
+<!-- END INFOGRAPHIC 03.01 -->
 
 ## 1. Classify each inventory row
 
@@ -71,6 +81,16 @@ DIVIDE([Expiry Risk Value], CALCULATE([Stock INR], REMOVEFILTERS(FactInventorySn
 
 Treat the result as inventory exposure. Actual losses depend on subsequent use, returns and recovery.
 
+<!-- INFOGRAPHIC PLACEHOLDER 03.02 | Infographics/Module03_02.png -->
+
+**📊 Infographic 03.02 — Expiry bands and inventory value at risk**
+
+![Expiry bands and inventory value at risk](Infographics/Module03_02.png)
+
+*Trace batch NPKAL24110091 from the snapshot date to expiry. Which band should contain its units?*
+
+<!-- END INFOGRAPHIC 03.02 -->
+
 ## 3. Build the page
 
 1. Add a dropdown slicer using `FactInventorySnapshot[Snapshot Date]`. Choose the date field itself instead of its hierarchy. Enable **Single select** and select **31 March 2026**. Add a separate `DimPlant[PlantName]` slicer.
@@ -110,4 +130,4 @@ Select the due-soon segment of one warehouse. Find the earliest expiry and recor
 
 ---
 
-[Project guide](README_v2.0.md) → [Quality tests and deviations](Module-04_Quality_and_Deviations_v2.0.md)
+[Project guide](README_v2.1.md) → [Quality tests and deviations](Module-04_Quality_and_Deviations_v2.1.md)

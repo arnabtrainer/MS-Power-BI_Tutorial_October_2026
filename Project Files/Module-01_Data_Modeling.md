@@ -1,6 +1,6 @@
 # Module 01 · Build the data model
 
-*Nirvaan Pharma Ltd · Integrated Pharmaceutical Manufacturing Analytics · Power BI · Version 2.0*
+*Nirvaan Pharma Ltd · Integrated Pharmaceutical Manufacturing Analytics · Power BI · Version 2.1*
 
 ## 🎯 Make one plant selection work across the report
 
@@ -48,6 +48,16 @@ Open **Model view → Manage relationships**. In this new project remove any aut
 
 You should have **30 active relationships**. Leave PlantKey on DimBatch, DimEquipment and DimWarehouse unrelated to DimPlant. Extra routes can make filter paths ambiguous. Product filters do not reach downtime in this model.
 
+<!-- INFOGRAPHIC PLACEHOLDER 01.01 | Infographics/Module01_01.png -->
+
+**📊 Infographic 01.01 — How plant filters reach the fact tables**
+
+![How plant filters reach the fact tables](Infographics/Module01_01.png)
+
+*Follow the DimPlant row across all six facts. Which fact has no direct link to DimBatch?*
+
+<!-- END INFOGRAPHIC 01.01 -->
+
 ### Add four alternative dates
 
 Create the next four links from `DimDate[DateKey]` with the same cardinality and direction. **Clear Make this relationship active** for each. Confirm that the four lines are dashed. A measure can use `USERELATIONSHIP` to switch the date it analyses without changing the default for other visuals.
@@ -61,6 +71,16 @@ Create the next four links from `DimDate[DateKey]` with the same cardinality and
 
 **Model check** · 11 dimensions + 6 facts, with 30 active and 4 inactive links. The plan has one row per month, plant and product. It has no batch or machine allocation. A batch filter therefore cannot narrow the plan.
 
+<!-- INFOGRAPHIC PLACEHOLDER 01.02 | Infographics/Module01_02.png -->
+
+**📊 Infographic 01.02 — Active and inactive date relationships**
+
+![Active and inactive date relationships](Infographics/Module01_02.png)
+
+*Trace deviation #1 from February to April. Which financial year counts its closure?*
+
+<!-- END INFOGRAPHIC 01.02 -->
+
 ## 4. Prepare the calendar and test the model
 
 1. Select DimDate and choose **Table tools → Mark as date table** using `Date`. Select `CalendarYearMonth` and choose **Column tools → Sort by column → MonthSortKey**. Repeat for `FiscalYearMonth` by `FiscalPeriodSortKey` and `MonthNameShort` by `MonthNumber`. Create a hierarchy on `FiscalYear` and add `FiscalQuarter` then `FiscalYearMonth`. April is the first fiscal month.
@@ -70,4 +90,4 @@ Create the next four links from `DimDate[DateKey]` with the same cardinality and
 
 ---
 
-[Project guide](README_v2.0.md) → [Production performance](Module-02_Production_Analytics_v2.0.md)
+[Project guide](README_v2.1.md) → [Production performance](Module-02_Production_Analytics_v2.1.md)
