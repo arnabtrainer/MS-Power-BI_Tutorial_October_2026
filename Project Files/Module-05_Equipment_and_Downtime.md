@@ -34,15 +34,11 @@ Reason Share % =
 DIVIDE([Lost Minutes], CALCULATE([Lost Minutes], REMOVEFILTERS(DimDowntimeReason[DowntimeReasonName])))
 ```
 
-<!-- INFOGRAPHIC PLACEHOLDER 05.01 | Infographics/Module05_01.png -->
+<img width="3200" height="1800" alt="Module05_01" src="https://github.com/user-attachments/assets/87c94753-3a13-4973-a4c4-5b162572f2ba" />
 
 **📊 Infographic 05.01 — Planned and unplanned downtime**
 
-![Planned and unplanned downtime](Infographics/Module05_01.png)
-
 *Compare the orange segments across FY2025-26. Which month had the most unplanned downtime?*
-
-<!-- END INFOGRAPHIC 05.01 -->
 
 ## 2. Build the Downtime page
 
@@ -58,15 +54,11 @@ DIVIDE([Lost Minutes], CALCULATE([Lost Minutes], REMOVEFILTERS(DimDowntimeReason
 
 Clear all selections. Expect **4,661 events**, **94,850 lost minutes** and **20.35 minutes per event**. **Product Changeover** leads with **10,576** lost minutes, followed by **Line Speed Loss** with **10,405**. Product Changeover contributes **11.15%** of the total. To check the split, place category and Lost Minutes in a temporary table. Expect **28,716 planned** and **66,134 unplanned** minutes (**69.72%** unplanned). If the same total appears on every bar, check the relationship using DowntimeReasonKey.
 
-<!-- INFOGRAPHIC PLACEHOLDER 05.02 | Infographics/Module05_02.png -->
+<img width="3200" height="1800" alt="Module05_02" src="https://github.com/user-attachments/assets/47e78cb7-d4c0-4661-9f79-9613c0ab47b4" />
 
 **📊 Infographic 05.02 — Frequency and duration of equipment losses**
 
-![Frequency and duration of equipment losses](Infographics/Module05_02.png)
-
 *Compare Product Changeover with Line Speed Loss. Which reason caused fewer events but more lost minutes?*
-
-<!-- END INFOGRAPHIC 05.02 -->
 
 ## 🔎 Compare two explanations
 
