@@ -1,6 +1,6 @@
 # Self-assessment
 
-*Nirvaan Pharma Ltd · Power BI hands-on project*
+*Nirvaan Pharma Ltd · Integrated Pharmaceutical Manufacturing Analytics · Power BI · Version 2.0*
 
 Choose one answer per question. Open **Answer & Explanation** after making your choice. Award yourself one point for each correct response.
 
@@ -16,7 +16,7 @@ D. DimWarehouse[WarehouseName] <br>
 
 **B. DimPlant[PlantName]**
 
-DimPlant has an active relationship to each of the five fact tables.
+DimPlant has an active relationship to each of the six fact tables.
 
 </details>
 
@@ -36,35 +36,35 @@ The test record has a BatchKey. The matching batch supplies the missing PlantKey
 
 </details>
 
-### 🔴 Q3. What should you check if the merge increases the number of test rows?
+### 🔴 Q3. How many relationships should be active after Module 1?
 
-A. The batch lookup key may occur more than once <br>
-B. The card uses display units <br>
-C. The slicer is a dropdown <br>
-D. The role name is too long <br>
+A. 30 active with 4 inactive <br>
+B. 34 active with 4 inactive <br>
+C. 17 active with 6 inactive <br>
+D. 26 active with 8 inactive <br>
 
 <details>
 <summary><b>Answer & Explanation</b></summary>
 
-**A. The batch lookup key may occur more than once**
+**A. 30 active with 4 inactive**
 
-Multiple lookup matches can duplicate a test when you expand the merged column.
+The model has 34 links. Four alternative date paths stay inactive until needed.
 
 </details>
 
-### 🔴 Q4. Which date key drives the production trend in this model?
+### 🔴 Q4. Which DAX function applies the release-date relationship for one calculation?
 
-A. ReleaseDateKey <br>
-B. ExpiryDateKey <br>
-C. SnapshotDateKey <br>
-D. ManufactureDateKey <br>
+A. COUNTROWS <br>
+B. DIVIDE <br>
+C. REMOVEFILTERS <br>
+D. USERELATIONSHIP <br>
 
 <details>
 <summary><b>Answer & Explanation</b></summary>
 
-**D. ManufactureDateKey**
+**D. USERELATIONSHIP**
 
-The active date relationship groups output by when the batch was manufactured.
+Inside CALCULATE this function activates the existing release-date path for the measure.
 
 </details>
 
@@ -84,35 +84,35 @@ Dividing the two totals gives every produced unit equal weight.
 
 </details>
 
-### 🔴 Q6. A product has 1,000 planned units and 940 produced units. What is its Plan Gap?
+### 🔴 Q6. Which breakdown matches the Annual Operating Plan?
 
-A. 60 <br>
-B. 940 <br>
-C. −60 <br>
-D. 1,940 <br>
+A. Daily by machine <br>
+B. By individual batch <br>
+C. Monthly by product and plant <br>
+D. By test result <br>
 
 <details>
 <summary><b>Answer & Explanation</b></summary>
 
-**C. −60**
+**C. Monthly by product and plant**
 
-Subtract the plan from actual output. A negative value indicates a shortfall.
+The monthly target has no allocation to individual machines, batches or days.
 
 </details>
 
-### 🔴 Q7. What does plan attainment of 98.90% mean?
+### 🔴 Q7. Which month begins FY2025-26 in the project?
 
-A. 98.90% of tests passed <br>
-B. Output reached 98.90% of planned units <br>
-C. 98.90% of stock was released <br>
-D. Rejects were 98.90% of output <br>
+A. January 2025 <br>
+B. April 2025 <br>
+C. March 2026 <br>
+D. April 2026 <br>
 
 <details>
 <summary><b>Answer & Explanation</b></summary>
 
-**B. Output reached 98.90% of planned units**
+**B. April 2025**
 
-Plan attainment compares produced units with planned units.
+The April to March calendar restarts the fiscal cumulative total in April.
 
 </details>
 
@@ -164,67 +164,67 @@ The exercise includes the snapshot date in the due band. Only earlier expiry dat
 
 </details>
 
-### 🔴 Q11. How can the batch table show only due-soon stock while cards retain the full balance?
+### 🔴 Q11. How do you calculate near-expiry exposure as a share of stock value for one plant?
 
-A. Filter the entire report <br>
-B. Filter only the batch table visual <br>
-C. Delete other rows in Power Query <br>
-D. Filter the entire page <br>
+A. Divide by all plants combined <br>
+B. Remove only the expiry-band filter from the denominator <br>
+C. Divide by unit count <br>
+D. Sum every monthly snapshot <br>
 
 <details>
 <summary><b>Answer & Explanation</b></summary>
 
-**B. Filter only the batch table visual**
+**B. Remove only the expiry-band filter from the denominator**
 
-A visual-level filter changes only the target visual.
+Keeping plant and snapshot filters makes the comparison meaningful for the selected balance.
 
 </details>
 
-### 🔴 Q12. Which quality test outcomes appear in the workbook?
+### 🔴 Q12. Why can 460 deviations affect only 297 batches?
 
-A. Open and Closed <br>
-B. Good and Rejected <br>
-C. Planned and Actual <br>
-D. Pass, Fail and OOS <br>
+A. Every batch has a single case <br>
+B. Cases are test rows <br>
+C. Each batch is a plant <br>
+D. Several cases can refer to one batch <br>
 
 <details>
 <summary><b>Answer & Explanation</b></summary>
 
-**D. Pass, Fail and OOS**
+**D. Several cases can refer to one batch**
 
-The workbook keeps Fail and out-of-specification results as distinct categories.
+DISTINCTCOUNT of BatchKey counts each affected batch once.
 
 </details>
 
-### 🔴 Q13. What does Test Count measure?
+### 🔴 Q13. Why is the all-tests-passed batch percentage lower than the test pass rate here?
 
-A. Distinct manufactured batches <br>
-B. Open deviations <br>
-C. Recorded test rows including retests <br>
-D. Number of test types <br>
+A. All retests were deleted <br>
+B. Test rows and batches are identical <br>
+C. One non-passing result disqualifies a batch from the all-pass count <br>
+D. AOP excludes failed tests <br>
 
 <details>
 <summary><b>Answer & Explanation</b></summary>
 
-**C. Recorded test rows including retests**
+**C. One non-passing result disqualifies a batch from the all-pass count**
 
-COUNTROWS counts each result record even when a batch has several tests.
+A batch can have many passes and one OOS result. It still fails the all-pass condition.
 
 </details>
 
-### 🔴 Q14. Which field identifies unresolved deviation cases?
+### 🔴 Q14. How do you count closures in a selected month?
 
-A. FactBatchDeviation[DeviationStatus] <br>
-B. FactQualityTest[ResultStatus] <br>
-C. DimBatch[BatchStatus] <br>
-D. DimProduct[ProductStatus] <br>
+A. Use closure date and require Closed status <br>
+B. Count every populated closure key <br>
+C. Use only the reported month <br>
+D. Sum closure age <br>
 
 <details>
 <summary><b>Answer & Explanation</b></summary>
 
-**A. FactBatchDeviation[DeviationStatus]**
+**A. Use closure date and require Closed status**
 
-Open is a case status. A test outcome alone cannot establish whether a case remains open.
+All 55 open cases have populated closure keys. The status check prevents false closures.
 
 </details>
 
@@ -244,35 +244,35 @@ Ranking reasons by summed event losses places the largest contributor first.
 
 </details>
 
-### 🔴 Q16. Two reasons have the same total loss. Which measure reveals which one occurs more often?
+### 🔴 Q16. Which measure gives the share of loss caused by unplanned stops?
 
-A. Stock Units <br>
-B. Yield % <br>
-C. Plan Gap <br>
-D. Stop Events <br>
+A. Stop Events divided by Lost Minutes <br>
+B. Planned minutes divided by event count <br>
+C. Total events divided by planned events <br>
+D. Unplanned minutes divided by total lost minutes <br>
 
 <details>
 <summary><b>Answer & Explanation</b></summary>
 
-**D. Stop Events**
+**D. Unplanned minutes divided by total lost minutes**
 
-The event count separates frequent smaller stops from less frequent larger ones.
+Using the same unit for both amounts gives a 69.72% share across all events.
 
 </details>
 
-### 🔴 Q17. Which feature keeps the same plant selected across pages?
+### 🔴 Q17. How can a learner switch a matrix between good and rejected units?
 
-A. Conditional formatting <br>
-B. A date hierarchy <br>
-C. Sync slicers <br>
-D. Sort by column <br>
+A. Change plant security <br>
+B. Create an inactive date relationship <br>
+C. Use a field parameter with both measures <br>
+D. Turn on automatic date hierarchies <br>
 
 <details>
 <summary><b>Answer & Explanation</b></summary>
 
-**C. Sync slicers**
+**C. Use a field parameter with both measures**
 
-Syncing the shared plant slicer carries the chosen site across the report.
+A field parameter lets the slicer select the measure displayed in the matrix.
 
 </details>
 
@@ -328,13 +328,13 @@ Viewing as the role tests whether the plant rule reaches every related fact tabl
 
 Revisit the relevant exercise for each missed question.
 
-- Q1–4 · [Build the data model](Module-01_Data_Modeling.md)
-- Q5–7 · [Production performance](Module-02_Production_Analytics.md)
-- Q8–11 · [Inventory and expiry](Module-03_Inventory_and_Expiry.md)
-- Q12–14 · [Quality tests and deviations](Module-04_Quality_and_Deviations.md)
-- Q15–16 · [Equipment and downtime](Module-05_Equipment_and_Downtime.md)
-- Q17–20 · [Connect and test the report](Module-06_Project_Consolidation.md)
+- Q1–4 · [Build the data model](Module-01_Data_Modeling_v2.0.md)
+- Q5–7 · [Production performance](Module-02_Production_Analytics_v2.0.md)
+- Q8–11 · [Inventory and expiry](Module-03_Inventory_and_Expiry_v2.0.md)
+- Q12–14 · [Quality tests and deviations](Module-04_Quality_and_Deviations_v2.0.md)
+- Q15–16 · [Equipment and downtime](Module-05_Equipment_and_Downtime_v2.0.md)
+- Q17–20 · [Connect and test the report](Module-06_Project_Consolidation_v2.0.md)
 
 ---
 
-[Project guide](README.md)
+[Project guide](README_v2.0.md)

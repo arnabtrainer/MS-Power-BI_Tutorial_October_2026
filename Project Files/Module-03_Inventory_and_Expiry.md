@@ -1,6 +1,6 @@
 # Module 03 · Inventory and expiry
 
-*Nirvaan Pharma Ltd · Power BI hands-on project*
+*Nirvaan Pharma Ltd · Integrated Pharmaceutical Manufacturing Analytics · Power BI · Version 2.0*
 
 ## 🎯 Find stock that needs an expiry review
 
@@ -54,16 +54,33 @@ CALCULATE(
 
 Format Stock INR as INR currency with two decimals. KEEPFILTERS respects a selected band so that expired stock cannot appear in the due-soon total.
 
+### Express exposure in rupees
+
+Add these measures to the same table. The risk percentage compares near-expiry value with all stock in the selected plant or warehouse. The denominator removes only the expiry-band filter.
+
+```DAX
+Expiry Risk Value =
+CALCULATE([Stock INR], KEEPFILTERS(FactInventorySnapshot[Expiry Band] = "Due within 90 days"))
+
+Expired Value =
+CALCULATE([Stock INR], KEEPFILTERS(FactInventorySnapshot[Expiry Band] = "Expired"))
+
+Expiry Risk % =
+DIVIDE([Expiry Risk Value], CALCULATE([Stock INR], REMOVEFILTERS(FactInventorySnapshot[Expiry Band])))
+```
+
+Treat the result as inventory exposure. Actual losses depend on subsequent use, returns and recovery.
+
 ## 3. Build the page
 
 1. Add a dropdown slicer using `FactInventorySnapshot[Snapshot Date]`. Choose the date field itself instead of its hierarchy. Enable **Single select** and select **31 March 2026**. Add a separate `DimPlant[PlantName]` slicer.
-2. Add cards for Stock Units, Stock INR and Due Soon Units.
+2. Add cards for Stock Units, Stock INR, Due Soon Units, Expiry Risk Value and Expired Value. Add Expiry Risk % to the warehouse chart tooltips.
 3. Add a stacked bar chart with `DimWarehouse[WarehouseName]` on the Y-axis, Stock Units on the X-axis and Expiry Band as the legend.
 4. Add a table with `DimBatch[BatchNumber]`, `DimProduct[ProductName]`, `DimBatch[ExpiryDate]` as a plain date, Expiry Band, Stock Units and Stock INR. Set a **visual-level** filter on the table for **Due within 90 days**. Sort by expiry date ascending. This creates a review list while the cards retain the full balance.
 
 ## ✅ Check your result
 
-For 31 March 2026 across all plants, **2,883,108 units** are worth **₹1,125,246,963.57**. To verify the split, temporarily put Expiry Band and Stock Units in a matrix.
+For 31 March 2026 across all plants, **2,883,108 units** are worth **₹1,125,246,963.57**. Near-expiry stock is worth **₹10,328,940.79** (0.92% of value). Expired stock is worth **₹67,903,463.42**. To verify the split, temporarily put Expiry Band and Stock Units in a matrix.
 
 | Expiry band | Units |
 |---|---:|
@@ -73,10 +90,24 @@ For 31 March 2026 across all plants, **2,883,108 units** are worth **₹1,125,24
 
 If every card is blank, check that exactly one snapshot is selected and that the plant has records on that date.
 
+## 🧩 Extra practice · Compare expiry dates
+
+Keep the snapshot slicer on 31 March 2026. In the respective fact tables, create two measures. Each uses an alternative expiry link from Module 1.
+
+```DAX
+Stock by Expiry Month =
+CALCULATE([Stock Units], USERELATIONSHIP(DimDate[DateKey], FactInventorySnapshot[ExpiryDateKey]))
+
+Output by Expiry Month =
+CALCULATE([Produced Units], USERELATIONSHIP(DimDate[DateKey], FactProduction[ExpiryDateKey]))
+```
+
+Create a temporary table with `DimDate[CalendarYearMonth]` and these measures. In **2026-04**, expect **17,671** units held at the snapshot and **462,409** units originally produced with April expiry. The produced figure includes units no longer held. Keep the snapshot slicer on the fact column so the calendar can group by expiry independently. Remove the table after checking.
+
 ## 🔎 Investigate a batch
 
 Select the due-soon segment of one warehouse. Find the earliest expiry and record its batch number and quantity. Clear the selection and choose a previous snapshot to see whether that batch appears. Absence from the filtered list can mean its expiry was outside the window. Restore 31 March 2026 and save.
 
 ---
 
-[Project guide](README.md) → [Quality tests and deviations](Module-04_Quality_and_Deviations.md)
+[Project guide](README_v2.0.md) → [Quality tests and deviations](Module-04_Quality_and_Deviations_v2.0.md)

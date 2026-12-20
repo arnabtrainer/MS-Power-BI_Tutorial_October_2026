@@ -1,10 +1,16 @@
 # Module 06 · Connect and test the report
 
-*Nirvaan Pharma Ltd · Power BI hands-on project*
+*Nirvaan Pharma Ltd · Integrated Pharmaceutical Manufacturing Analytics · Power BI · Version 2.0*
 
 ## 🎯 Turn four pages into one report
 
 Make plant comparisons consistent, add a path from production to quality and verify that a plant-specific role filters every page.
+
+## 🧩 Switch metrics on the Production page
+
+1. Choose **Modeling → New parameter → Fields**. Name it `Production Metric` and add the explicit measures Produced Units, Good Units, Rejected Units and AOP Units. Select **Add slicer to this page** and create the parameter.
+2. In the existing production matrix, replace the two fixed unit measures (AOP Units and Produced Units) with the new field parameter in **Values**. Keep the product rows, variance, yield and released batches. Set the parameter slicer to single selection.
+3. Select **Rejected Units**, then **Good Units**. Confirm that the matrix heading and values change while the plan comparison chart remains fixed. Restore Produced Units. The generated parameter table needs no relationship.
 
 ## 1. Connect the pages
 
@@ -22,7 +28,7 @@ Make plant comparisons consistent, add a path from production to quality and ver
 
 A slicer lets you choose what to view. A row-level security role limits which rows are returned when the role applies.
 
-1. Clear plant and product filters. Select **Modeling → Manage roles → New**. Name the role `Verna_Review`. Select **DimPlant**, switch to the DAX editor if needed and enter this rule.
+1. Clear plant and product filters. Keep the three-year Production page filter and the March 2026 snapshot. Select **Modeling → Manage roles → New**. Name the role `Verna_Review`. Select **DimPlant**, switch to the DAX editor if needed and enter this rule.
 
 ```DAX
 [PlantKey] = 3
@@ -33,17 +39,17 @@ A slicer lets you choose what to view. A row-level security role limits which ro
 
 | Page | Verna check | All plants |
 |---|---:|---:|
-| Production · produced units | 3,036,362 | 17,925,083 |
+| Production · three plan years | 3,036,362 | 17,921,682 |
 | Inventory · stock units on 31 March 2026 | 442,289 | 2,883,108 |
 | Quality · test count | 1,322 | 7,484 |
 | Downtime · stop events | 782 | 4,661 |
 
 ## ✅ Finish your report
 
-- Clear temporary filters, keep the snapshot selected, check navigation and save `Nirvaan_Operations.pbix`.
+- Clear temporary filters, keep the snapshot selected, check navigation and save `Nirvaan_Operations_v2.pbix`.
 - Write one finding per page. Include a number, the selection you used and a follow-up question. For example, “Product Changeover accounts for 10,576 lost minutes across all plants. Which equipment contributed most?”
 - **Optional publishing practice** with an authorised workspace only. Choose **Home → Publish**, select the practice workspace and open the report there. In the semantic model's **Security** settings, assign approved viewers to the role and test it before sharing. Desktop role testing alone does not assign users. Keep the exercise local if you do not have a suitable workspace.
 
 ---
 
-[Project guide](README.md) → [Self-assessment](MCQs_and_Assessment.md)
+[Project guide](README_v2.0.md) → [Self-assessment](MCQs_and_Assessment_v2.0.md)
