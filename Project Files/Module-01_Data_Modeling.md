@@ -17,6 +17,34 @@ Select **Home → Get data → Excel workbook**, open `NirvaanPharma_DW.xlsx`, s
 | Operational detail | DimWarehouse, DimQCTest, DimDeviationReason, DimEquipment, DimDowntimeReason |
 | Records to analyse | FactProduction, FactProductionPlan, FactInventorySnapshot, FactQualityTest, FactBatchDeviation, FactDowntime |
 
+### 1.1 Understand the purpose of each Excel worksheet
+
+The workbook contains **17 worksheets: 11 dimension tables and 6 fact tables**. Dimension tables describe the business entities used for filtering and grouping; fact tables contain the operational records and numerical values used for analysis.
+
+| No. | Worksheet | Table type | Purpose in the pharmaceutical business | Example analytical question |
+|---:|---|---|---|---|
+| 1 | `DimDate` | Dimension | Provides the common calendar, including calendar and financial year periods, for analysing events over time. | How does monthly production change across the financial year? |
+| 2 | `DimPlant` | Dimension | Identifies manufacturing facilities and provides a common plant filter across all six fact tables. | Which plant produces the most units? |
+| 3 | `DimBatch` | Dimension | Identifies pharmaceutical batches and provides batch-level reference information, including plant and expiry date. | Which quality tests and deviations are associated with a particular batch? |
+| 4 | `DimProduct` | Dimension | Identifies pharmaceutical products and connects them to their product-form classification. | Which products contribute most to production volume? |
+| 5 | `DimProductForm` | Dimension | Groups products by pharmaceutical dosage form and links them to therapeutic areas. | How does production vary by product form? |
+| 6 | `DimTherapeuticArea` | Dimension | Provides higher-level therapeutic classification through DimProductForm. | Which therapeutic area accounts for the largest production volume? |
+| 7 | `DimWarehouse` | Dimension | Identifies warehouses used to store pharmaceutical inventory. | Which warehouse holds the highest inventory value? |
+| 8 | `DimQCTest` | Dimension | Identifies the types of quality-control tests performed on pharmaceutical batches. | Which types of quality tests are performed most frequently? |
+| 9 | `DimDeviationReason` | Dimension | Classifies the reasons associated with reported batch deviations. | Which deviation reasons occur most frequently? |
+| 10 | `DimEquipment` | Dimension | Identifies manufacturing equipment used in production and downtime records. | Which equipment experiences the most downtime? |
+| 11 | `DimDowntimeReason` | Dimension | Classifies the reasons for equipment downtime. | Which downtime reasons account for the most lost minutes? |
+| 12 | `FactProduction` | Fact | Stores actual production records, including produced quantities and manufacturing, release and expiry date keys. | How many units were manufactured at each plant? |
+| 13 | `FactProductionPlan` | Fact | Stores planned production targets at monthly, plant and product level. | How does actual production compare with the monthly plan? |
+| 14 | `FactInventorySnapshot` | Fact | Stores inventory balances and values at snapshot dates, with warehouse and expiry information. | What is the inventory value on a selected snapshot date? |
+| 15 | `FactQualityTest` | Fact | Stores individual quality-control test records associated with batches; PlantKey is added in Section 2. | How many quality tests were performed at each plant? |
+| 16 | `FactBatchDeviation` | Fact | Stores batch deviation records, including reported dates, closure dates, reasons and status. | How many deviations were reported or closed during a period? |
+| 17 | `FactDowntime` | Fact | Stores equipment downtime events, their reasons and duration in minutes. | How many minutes of downtime occurred at each plant? |
+
+**Remember:** Dimensions answer questions such as *which plant, which product and when*. Facts answer questions such as *how many units, how much inventory value and how many minutes of downtime*.
+
+### 1.2 Check headers and data types
+
 In Power Query, check the headers. If they read Column1, Column2 and so on, select **Use First Row as Headers** once. Keep the sheet names unchanged. Select the data type icon beside each heading to apply the following types.
 
 | Fields | Data type |
@@ -51,7 +79,7 @@ Follow the same steps for each target below. Each target needs its own link. Che
 
 | One side | Many side | Number |
 |---|---|---:|
-| DimPlant[PlantKey] | PlantKey in FactProduction, FactProductionPlan, FactInventorySnapshot, FactQualityTest, FactBatchDeviation, FactDowntime | 6 |
+| DimPlant[PlantKey] | 1. `FactProduction[PlantKey]`<br>2. `FactProductionPlan[PlantKey]`<br>3. `FactInventorySnapshot[PlantKey]`<br>4. `FactQualityTest[PlantKey]`<br>5. `FactBatchDeviation[PlantKey]`<br>6. `FactDowntime[PlantKey]` | 6 |
 | DimBatch[BatchKey] | BatchKey in FactProduction, FactInventorySnapshot, FactQualityTest, FactBatchDeviation, FactDowntime | 5 |
 | DimProduct[ProductKey] | ProductKey in FactProduction, FactProductionPlan, FactInventorySnapshot, FactQualityTest, FactBatchDeviation | 5 |
 | DimDate[DateKey] | FactProduction[ManufactureDateKey], FactInventorySnapshot[SnapshotDateKey], FactQualityTest[TestDateKey], FactBatchDeviation[ReportedDateKey], FactDowntime[DateKey], FactProductionPlan[PlanMonthDateKey] | 6 |
