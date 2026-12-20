@@ -10,11 +10,9 @@ Inventory is a balance. If the same 100 units remain at two month ends, adding t
 
 **📊 Infographic 03.01 — One snapshot per closing balance**
 
-![One snapshot per closing balance](Infographics/Module03_01.png)
+<img width="3200" height="1800" alt="Module03_01" src="https://github.com/user-attachments/assets/dd580077-bab1-4de9-a7b1-b3e96d1d1b79" />
 
 *Follow the three month-end balances. Which figure answers how much stock remained on 31 March?*
-
-<!-- END INFOGRAPHIC 03.01 -->
 
 ## 1. Classify each inventory row
 
@@ -85,11 +83,9 @@ Treat the result as inventory exposure. Actual losses depend on subsequent use, 
 
 **📊 Infographic 03.02 — Expiry bands and inventory value at risk**
 
-![Expiry bands and inventory value at risk](Infographics/Module03_02.png)
+<img width="3200" height="1800" alt="Module03_02" src="https://github.com/user-attachments/assets/f78fd6bc-eb78-46aa-b8ef-c010dc79e5c9" />
 
 *Trace batch NPKAL24110091 from the snapshot date to expiry. Which band should contain its units?*
-
-<!-- END INFOGRAPHIC 03.02 -->
 
 ## 3. Build the page
 
