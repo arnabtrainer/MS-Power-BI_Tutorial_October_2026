@@ -24,11 +24,9 @@ CALCULATE([Test Count], FactQualityTest[ResultStatus] = "OOS")
 
 Format Pass Rate % as a percentage with two decimals. Every recorded test, including a retest, contributes one row. Use the rate on a card with all result statuses in scope.
 
-<!-- INFOGRAPHIC PLACEHOLDER 04.01 | Infographics/Module04_01.png -->
+<img width="3200" height="1800" alt="Module04_01" src="https://github.com/user-attachments/assets/f340fe47-136b-4c0e-a77c-25bfda0b8235" />
 
 **📊 Infographic 04.01 — Individual tests and all-pass batches**
-
-![Individual tests and all-pass batches](Infographics/Module04_01.png)
 
 *Compare the denominators. How does a single failed test affect the result for its batch?*
 
@@ -60,11 +58,9 @@ CALCULATE(
 
 Create a temporary matrix with `DimDate[FiscalYear]` as rows, Deviation Count and Closed Deviations as values. **FY2025-26** shows **140 reported** and **129 closed**. Some closures relate to earlier cases. Their difference alone cannot tell you how many cases remain open. Remove the matrix after checking.
 
-<!-- INFOGRAPHIC PLACEHOLDER 04.02 | Infographics/Module04_02.png -->
+<img width="3200" height="1800" alt="Module04_02" src="https://github.com/user-attachments/assets/3a60495d-7fe2-4130-9856-487708bb4844" />
 
 **📊 Infographic 04.02 — Reported cases, closures and open deviations**
-
-![Reported cases, closures and open deviations](Infographics/Module04_02.png)
 
 *Locate the 28 closures from earlier reports. Why does subtracting closures from reports give a different result from the open count?*
 
