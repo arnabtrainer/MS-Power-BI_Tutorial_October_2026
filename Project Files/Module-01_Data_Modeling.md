@@ -51,7 +51,7 @@ Follow the same steps for each target below. Each target needs its own link. Che
 
 | One side | Many side | Number |
 |---|---|---:|
-| DimPlant[PlantKey] | PlantKey in all six fact tables | 6 |
+| DimPlant[PlantKey] | 1. `FactProduction[PlantKey]`<br>2. `FactProductionPlan[PlantKey]`<br>3. `FactInventorySnapshot[PlantKey]`<br>4. `FactQualityTest[PlantKey]`<br>5. `FactBatchDeviation[PlantKey]`<br>6. `FactDowntime[PlantKey]` | 6 |
 | DimBatch[BatchKey] | BatchKey in FactProduction, FactInventorySnapshot, FactQualityTest, FactBatchDeviation, FactDowntime | 5 |
 | DimProduct[ProductKey] | ProductKey in FactProduction, FactProductionPlan, FactInventorySnapshot, FactQualityTest, FactBatchDeviation | 5 |
 | DimDate[DateKey] | FactProduction[ManufactureDateKey], FactInventorySnapshot[SnapshotDateKey], FactQualityTest[TestDateKey], FactBatchDeviation[ReportedDateKey], FactDowntime[DateKey], FactProductionPlan[PlanMonthDateKey] | 6 |
