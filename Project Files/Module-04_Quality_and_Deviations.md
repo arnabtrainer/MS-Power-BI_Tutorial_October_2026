@@ -6,48 +6,62 @@
 
 A batch can have several tests and a separate deviation record. Count each in its own table. A failed test alone does not establish that a deviation was opened for that result.
 
+Create a blank page named **Quality** now. Keep all dates in scope. Put a `DimPlant[PlantName]` slicer at the top and leave it clear. Use this page for the temporary checks below.
+
 ## 1. Create the measures
+
+### 1.1 Count individual results
 
 In `FactQualityTest`, create each measure separately. OOS means out of specification. The workbook records Fail and OOS as separate labels.
 
 ```DAX
 Test Count = COUNTROWS(FactQualityTest)
+```
 
+```DAX
 Pass Count =
 CALCULATE([Test Count], FactQualityTest[ResultStatus] = "Pass")
+```
 
+```DAX
 Pass Rate % = DIVIDE([Pass Count], [Test Count])
+```
 
+```DAX
 OOS Count =
 CALCULATE([Test Count], FactQualityTest[ResultStatus] = "OOS")
 ```
 
 Format Pass Rate % as a percentage with two decimals. Every recorded test, including a retest, contributes one row. Use the rate on a card with all result statuses in scope.
 
-<img width="3200" height="1800" alt="Module04_01" src="https://github.com/user-attachments/assets/f340fe47-136b-4c0e-a77c-25bfda0b8235" />
+<img width="100%" alt="Individual tests and all-pass batches" src="https://github.com/user-attachments/assets/f340fe47-136b-4c0e-a77c-25bfda0b8235" />
 
 **📊 Infographic 04.01 — Individual tests and all-pass batches**
 
 *Compare the denominators. How does a single failed test affect the result for its batch?*
 
-<!-- END INFOGRAPHIC 04.01 -->
+### 1.2 Count deviation cases
 
-In `FactBatchDeviation`, add these measures.
+In `FactBatchDeviation`, add these measures. Open Cases follows the recorded status, even when a closure key exists.
 
 ```DAX
 Deviation Count = COUNTROWS(FactBatchDeviation)
+```
 
+```DAX
 Open Cases =
 CALCULATE([Deviation Count], FactBatchDeviation[DeviationStatus] = "Open")
 ```
 
-### Compare cases, affected batches and closures
+### 1.3 Compare cases, affected batches and closures
 
 Add these measures in `FactBatchDeviation`. Count distinct batches because a single batch can have several cases. The status condition matters because even the 55 open cases have a populated closure key.
 
 ```DAX
 Batches With Deviations = DISTINCTCOUNT(FactBatchDeviation[BatchKey])
+```
 
+```DAX
 Closed Deviations =
 CALCULATE(
     [Deviation Count],
@@ -58,17 +72,15 @@ CALCULATE(
 
 Create a temporary matrix with `DimDate[FiscalYear]` as rows, Deviation Count and Closed Deviations as values. **FY2025-26** shows **140 reported** and **129 closed**. Some closures relate to earlier cases. Their difference alone cannot tell you how many cases remain open. Remove the matrix after checking.
 
-<img width="3200" height="1800" alt="Module04_02" src="https://github.com/user-attachments/assets/3a60495d-7fe2-4130-9856-487708bb4844" />
+<img width="100%" alt="Reported cases, closures and open deviations" src="https://github.com/user-attachments/assets/3a60495d-7fe2-4130-9856-487708bb4844" />
 
 **📊 Infographic 04.02 — Reported cases, closures and open deviations**
 
 *Locate the 28 closures from earlier reports. Why does subtracting closures from reports give a different result from the open count?*
 
-<!-- END INFOGRAPHIC 04.02 -->
-
 ## 2. Build the Quality page
 
-Create **Quality** and add a `DimPlant[PlantName]` slicer. Place the test visuals on the left and deviation visuals on the right.
+Keep the existing plant slicer. Place test visuals on the left and deviation visuals on the right. Add each item below as a separate visual.
 
 | Visual | Fields |
 |---|---|
@@ -77,11 +89,25 @@ Create **Quality** and add a `DimPlant[PlantName]` slicer. Place the test visual
 | Stacked bar | Y-axis DimDeviationReason[DeviationReasonName], X-axis Deviation Count, legend FactBatchDeviation[DeviationStatus] |
 | Open case table | FactBatchDeviation[DeviationID] set to Don't summarize, DimBatch[BatchNumber], DimDeviationReason[Severity], DimDeviationReason[DeviationReasonName], Open Cases |
 
-Filter only the case table to `DeviationStatus = Open`. Sort the test matrix by its OOS column. Select the matrix, choose **Format → Edit interactions** and set the interaction with the Pass Rate card to **None**. Selecting a single result status would otherwise change the denominator. Keep the plant slicer active for every visual.
+### 2.1 Keep the filters separate
+
+1. Select the case table. Drag `FactBatchDeviation[DeviationStatus]` into **Filters on this visual** and choose **Open**. Leave both statuses visible on the bar chart.
+2. In the test matrix, click the OOS column heading to sort descending. Select the matrix and open **Format → Edit interactions**.
+3. Select **None** above the Pass Rate % card. Repeat above the OOS Count card to keep both figures stable when selecting a result. Exit **Edit interactions**.
+4. Select a Fail cell, then clear it. The two protected cards should stay unchanged. Select a plant to check that the plant slicer can still filter both cards.
 
 ## ✅ Check your result
 
-Clear all selections. The matrix should total **7,484 tests** with **7,397 Pass**, **50 Fail** and **37 OOS**. The pass rate is **98.84%**. The deviation chart should show **405 closed** and **55 open** across **460 cases** affecting **297 distinct batches**. Across the complete dataset that is 297 of 1,500 manufactured batches (19.80%). Avoid dividing period-specific reports by production from the same month, since the batches may differ. If only 55 cases appear in the chart, move the Open filter from the page to the case table.
+Clear the plant and chart selections. Keep the Open filter on the case table.
+
+| Check | Expected result |
+|---|---|
+| Test matrix | 7,397 Pass + 50 Fail + 37 OOS = 7,484 tests |
+| Pass Rate % | 98.84% |
+| Deviation chart | 405 closed + 55 open = 460 cases |
+| Affected batches | 297 of the 1,500 manufactured batches across all dates (19.80%) |
+
+If only 55 cases appear in the chart, check the scope of the Open filter. If the test rate changes when selecting Fail, check the matrix interaction again. A batch can have several cases. Avoid comparing cases reported this month with batches manufactured this month unless they cover the same batches.
 
 ## 🧩 Extra practice · Did every test pass?
 
@@ -89,7 +115,9 @@ Add these measures in `FactQualityTest` and compare them in a temporary table wi
 
 ```DAX
 Tested Batches = DISTINCTCOUNT(FactQualityTest[BatchKey])
+```
 
+```DAX
 All Pass Batches =
 COUNTROWS(
     FILTER(
@@ -97,7 +125,9 @@ COUNTROWS(
         CALCULATE(COUNTROWS(FactQualityTest), FactQualityTest[ResultStatus] <> "Pass") = 0
     )
 )
+```
 
+```DAX
 All Pass Batch % = DIVIDE([All Pass Batches], [Tested Batches])
 ```
 
@@ -105,8 +135,8 @@ The filter checks each batch for any non-passing result. **1,443 of 1,500 batche
 
 ## 🔎 Investigate a plant
 
-Select **Verna Oncology Facility** and confirm **1,322 tests**. Identify a test with an OOS result and a reason with an open case, if present. Explain why matching a plant is insufficient to link the two records. For a closer check, add a temporary `DimBatch[BatchNumber]` slicer and compare the two sections for one batch. Remove the temporary slicer and save.
+Select **Verna Oncology Facility** and confirm **1,322 tests**. Identify a test with an OOS result and a reason with an open case, if present. Explain why matching a plant is insufficient to link the two records. For a closer check, add a temporary `DimBatch[BatchNumber]` slicer and compare the two sections for one batch. Clear the plant and batch selections. Remove the temporary slicer and any practice table. Save with the Open filter on the case table only.
 
 ---
 
-[Project guide](README_v2.1.md) → [Equipment and downtime](Module-05_Equipment_and_Downtime_v2.1.md)
+[Project guide](README.md) → [Equipment and downtime](Module-05_Equipment_and_Downtime.md)

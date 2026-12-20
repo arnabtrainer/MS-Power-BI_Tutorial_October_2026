@@ -6,7 +6,7 @@
 
 Inventory is a balance. If the same 100 units remain at two month ends, adding the snapshots would show 200. Use one snapshot and evaluate expiry against that historical date so your result remains reproducible.
 
-<img width="3200" height="1800" alt="Module03_01" src="https://github.com/user-attachments/assets/dd580077-bab1-4de9-a7b1-b3e96d1d1b79" />
+<img width="100%" alt="One snapshot per closing balance" src="https://github.com/user-attachments/assets/dd580077-bab1-4de9-a7b1-b3e96d1d1b79" />
 
 **📊 Infographic 03.01 — One snapshot per closing balance**
 
@@ -14,11 +14,13 @@ Inventory is a balance. If the same 100 units remain at two month ends, adding t
 
 ## 1. Classify each inventory row
 
-Add a page named **Inventory**. In `FactInventorySnapshot`, choose **New column** twice, once for each expression below.
+Create a blank **Inventory** page. Check that the Production fiscal year filter has stayed on Production. Right-click `FactInventorySnapshot` and choose **New column** for each block. Create Snapshot Date first, then Expiry Band. Both values belong to individual rows.
 
 ```DAX
 Snapshot Date = RELATED(DimDate[Date])
+```
 
+```DAX
 Expiry Band =
 VAR Cutoff = FactInventorySnapshot[Snapshot Date]
 VAR Expiry = RELATED(DimBatch[ExpiryDate])
@@ -34,6 +36,8 @@ RETURN
 
 Set Snapshot Date to **Date**. For this exercise the due band includes the snapshot date and the 90th day after it. Earlier dates belong to Expired. These labels flag records for review.
 
+**Check in Table view.** Inspect a few rows. If `RELATED` fails, check that you chose **New column** and that the active links lead to DimDate through SnapshotDateKey and DimBatch through BatchKey.
+
 ## 2. Protect the totals
 
 Create three separate **measures** in `FactInventorySnapshot`. The date check leaves the totals blank if multiple closing dates are in scope.
@@ -44,13 +48,17 @@ IF(
     HASONEVALUE(FactInventorySnapshot[Snapshot Date]),
     SUM(FactInventorySnapshot[QtyOnHandUnits])
 )
+```
 
+```DAX
 Stock INR =
 IF(
     HASONEVALUE(FactInventorySnapshot[Snapshot Date]),
     SUM(FactInventorySnapshot[InventoryValueINR])
 )
+```
 
+```DAX
 Due Soon Units =
 CALCULATE(
     [Stock Units],
@@ -67,17 +75,21 @@ Add these measures to the same table. The risk percentage compares near-expiry v
 ```DAX
 Expiry Risk Value =
 CALCULATE([Stock INR], KEEPFILTERS(FactInventorySnapshot[Expiry Band] = "Due within 90 days"))
+```
 
+```DAX
 Expired Value =
 CALCULATE([Stock INR], KEEPFILTERS(FactInventorySnapshot[Expiry Band] = "Expired"))
+```
 
+```DAX
 Expiry Risk % =
 DIVIDE([Expiry Risk Value], CALCULATE([Stock INR], REMOVEFILTERS(FactInventorySnapshot[Expiry Band])))
 ```
 
 Treat the result as inventory exposure. Actual losses depend on subsequent use, returns and recovery.
 
-<img width="3200" height="1800" alt="Module03_02" src="https://github.com/user-attachments/assets/f78fd6bc-eb78-46aa-b8ef-c010dc79e5c9" />
+<img width="100%" alt="Expiry bands and inventory value at risk" src="https://github.com/user-attachments/assets/f78fd6bc-eb78-46aa-b8ef-c010dc79e5c9" />
 
 **📊 Infographic 03.02 — Expiry bands and inventory value at risk**
 
@@ -85,10 +97,21 @@ Treat the result as inventory exposure. Actual losses depend on subsequent use, 
 
 ## 3. Build the page
 
-1. Add a dropdown slicer using `FactInventorySnapshot[Snapshot Date]`. Choose the date field itself instead of its hierarchy. Enable **Single select** and select **31 March 2026**. Add a separate `DimPlant[PlantName]` slicer.
-2. Add cards for Stock Units, Stock INR, Due Soon Units, Expiry Risk Value and Expired Value. Add Expiry Risk % to the warehouse chart tooltips.
-3. Add a stacked bar chart with `DimWarehouse[WarehouseName]` on the Y-axis, Stock Units on the X-axis and Expiry Band as the legend.
-4. Add a table with `DimBatch[BatchNumber]`, `DimProduct[ProductName]`, `DimBatch[ExpiryDate]` as a plain date, Expiry Band, Stock Units and Stock INR. Set a **visual-level** filter on the table for **Due within 90 days**. Sort by expiry date ascending. This creates a review list while the cards retain the full balance.
+### 3.1 Select one balance
+
+1. Insert a **Slicer** and add `FactInventorySnapshot[Snapshot Date]`. In the field menu, choose **Snapshot Date** rather than Date hierarchy.
+2. In **Format visual → Slicer settings**, choose **Dropdown** and enable **Single select**. Choose **31 March 2026**.
+3. Add a separate `DimPlant[PlantName]` slicer. Leave it clear. Add a Stock Units card first. Check for **2,883,108** before adding other visuals.
+
+### 3.2 Separate the full balance from the review list
+
+| Visual | Fields |
+|---|---|
+| Additional cards | Stock INR, Due Soon Units, Expiry Risk Value, Expired Value |
+| Stacked bar chart | Y-axis DimWarehouse[WarehouseName], X-axis Stock Units, legend Expiry Band, tooltips Expiry Risk % |
+| Table | DimBatch[BatchNumber], DimProduct[ProductName], DimBatch[ExpiryDate] as a plain date, Expiry Band, Stock Units, Stock INR |
+
+Select the **table**. Under **Filters on this visual**, expand Expiry Band and select only **Due within 90 days**. Sort ExpiryDate ascending. The list now shows the earliest dates first. The Stock Units card should still show the full balance.
 
 ## ✅ Check your result
 
@@ -100,16 +123,20 @@ For 31 March 2026 across all plants, **2,883,108 units** are worth **₹1,125,24
 | Due within 90 days | 54,305 |
 | Later | 2,606,101 |
 
-If every card is blank, check that exactly one snapshot is selected and that the plant has records on that date.
+- **Blank cards** — Check that one snapshot is selected and the plant has records on that date.
+- **Stock Units shows 54,305** — Clear any selected chart segment. Move the expiry filter from the page to the review table only.
+- **Unexpected Check date rows** — Check the BatchKey relationship and missing expiry dates. Remove the temporary matrix after validation.
 
 ## 🧩 Extra practice · Compare expiry dates
 
-Keep the snapshot slicer on 31 March 2026. In the respective fact tables, create two measures. Each uses an alternative expiry link from Module 1.
+Keep the snapshot slicer on 31 March 2026. Create Stock by Expiry Month in `FactInventorySnapshot` and Output by Expiry Month in `FactProduction`. Each uses an alternative expiry link from Module 1.
 
 ```DAX
 Stock by Expiry Month =
 CALCULATE([Stock Units], USERELATIONSHIP(DimDate[DateKey], FactInventorySnapshot[ExpiryDateKey]))
+```
 
+```DAX
 Output by Expiry Month =
 CALCULATE([Produced Units], USERELATIONSHIP(DimDate[DateKey], FactProduction[ExpiryDateKey]))
 ```
@@ -118,8 +145,8 @@ Create a temporary table with `DimDate[CalendarYearMonth]` and these measures. I
 
 ## 🔎 Investigate a batch
 
-Select the due-soon segment of one warehouse. Find the earliest expiry and record its batch number and quantity. Clear the selection and choose a previous snapshot to see whether that batch appears. Absence from the filtered list can mean its expiry was outside the window. Restore 31 March 2026 and save.
+Select the due-soon segment of one warehouse. Find the earliest expiry and record its batch number and quantity. Clear the selection and choose a previous snapshot to see whether that batch appears. Absence from the filtered list can mean its expiry was outside the window. Clear the plant and chart selections, restore 31 March 2026 and save. Keep the review table filter.
 
 ---
 
-[Project guide](README_v2.1.md) → [Quality tests and deviations](Module-04_Quality_and_Deviations_v2.1.md)
+[Project guide](README.md) → [Quality tests and deviations](Module-04_Quality_and_Deviations.md)

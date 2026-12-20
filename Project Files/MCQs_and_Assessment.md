@@ -1,6 +1,6 @@
 # Self-assessment
 
-*Nirvaan Pharma Ltd · Integrated Pharmaceutical Manufacturing Analytics · Power BI · Version 2.0*
+*Nirvaan Pharma Ltd · Integrated Pharmaceutical Manufacturing Analytics · Power BI · Version 2.1*
 
 Choose one answer per question. Open **Answer & Explanation** after making your choice. Award yourself one point for each correct response.
 
@@ -326,15 +326,15 @@ Viewing as the role tests whether the plant rule reaches every related fact tabl
 
 ## 📌 Review your results
 
-Revisit the relevant exercise for each missed question.
+For each missed answer, open the matching module below. Repeat the relevant check with the stated filters, then explain the result in your own words.
 
-- Q1–4 · [Build the data model](Module-01_Data_Modeling_v2.0.md)
-- Q5–7 · [Production performance](Module-02_Production_Analytics_v2.0.md)
-- Q8–11 · [Inventory and expiry](Module-03_Inventory_and_Expiry_v2.0.md)
-- Q12–14 · [Quality tests and deviations](Module-04_Quality_and_Deviations_v2.0.md)
-- Q15–16 · [Equipment and downtime](Module-05_Equipment_and_Downtime_v2.0.md)
-- Q17–20 · [Connect and test the report](Module-06_Project_Consolidation_v2.0.md)
+- Q1–4 · [Build the data model](Module-01_Data_Modeling.md)
+- Q5–7 · [Production performance](Module-02_Production_Analytics.md)
+- Q8–11 · [Inventory and expiry](Module-03_Inventory_and_Expiry.md)
+- Q12–14 · [Quality tests and deviations](Module-04_Quality_and_Deviations.md)
+- Q15–16 · [Equipment and downtime](Module-05_Equipment_and_Downtime.md)
+- Q17–20 · [Connect and test the report](Module-06_Project_Consolidation.md)
 
 ---
 
-[Project guide](README_v2.0.md)
+[Project guide](README.md)

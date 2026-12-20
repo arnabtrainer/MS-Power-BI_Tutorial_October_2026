@@ -6,25 +6,36 @@
 
 Make plant comparisons consistent, add a path from production to quality and verify that a plant-specific role filters every page.
 
-## 🧩 Switch metrics on the Production page
+## 1. Switch measures and connect the pages
 
-1. Choose **Modeling → New parameter → Fields**. Name it `Production Metric` and add the explicit measures Produced Units, Good Units, Rejected Units and AOP Units. Select **Add slicer to this page** and create the parameter.
-2. In the existing production matrix, replace the two fixed unit measures (AOP Units and Produced Units) with the new field parameter in **Values**. Keep the product rows, variance, yield and released batches. Set the parameter slicer to single selection.
-3. Select **Rejected Units**, then **Good Units**. Confirm that the matrix heading and values change while the plan comparison chart remains fixed. Restore Produced Units. The generated parameter table needs no relationship.
+### 1.1 Change one matrix without changing the chart
 
-## 1. Connect the pages
+1. Open **Production**. Clear the slicers and keep the three-year page filter.
+2. Choose **Modeling → New parameter → Fields**. Name it `Production Metric`. Add Produced Units, Good Units, Rejected Units and AOP Units. Choose the measures with calculator icons.
+3. Select **Add slicer to this page** and create the parameter. Enable single selection on the new slicer.
+4. Select the product matrix. Remove AOP Units and Produced Units from **Values** only. Add the new Production Metric field in their place. Keep variance, yield and released batches. Leave the line chart unchanged.
+5. Switch from **Rejected Units** to **Good Units**. The matrix heading and numbers should change. The plan and output lines should remain visible. Restore **Produced Units**.
 
-1. On **Production**, select the PlantName slicer. Open **View → Sync slicers**. Enable **Sync** and **Visible** on all four pages. If duplicate plant slicers appear, keep the synced copy on each page. Leave the snapshot and therapeutic area slicers local to their pages.
-2. Choose **Insert → Buttons → Navigator → Page navigator**. Place the navigator above your visuals and copy it to each remaining page. Use **Ctrl+click** in Desktop to test the buttons.
-3. Select **Verna Oncology Facility**. Visit each page and check that the same plant is selected. Keep the Inventory snapshot on **31 March 2026**. Clear the plant selection before continuing.
+**If the matrix shows names instead of values**, check that you used a Fields parameter in Values. Leave the generated parameter table disconnected.
 
-## 2. Drill through from a product to quality
+### 1.2 Share the plant selection
 
-1. On **Quality**, drag `DimProduct[ProductName]` into the **Drill-through** field well. Turn **Keep all filters** off so a production month does not accidentally restrict test dates. Keep the synced plant slicer. Check that the Back button is present, or insert one using **Insert → Buttons → Back**.
-2. On **Production**, right-click a product name in the matrix, such as **Gemtaxa 1 g**, and choose **Drill through → Quality**. Confirm the product in the drill-through filter and check the test count.
-3. Use **Ctrl+click** on Back. Reopen Quality and clear any remaining product filter before reviewing all products. If the drill-through choice was missing, confirm both pages use the same DimProduct field.
+1. Clear all plant slicers. Keep the one on Production. Remove only the separate PlantName slicer visuals on Inventory, Quality and Downtime to avoid duplicates.
+2. Select the Production plant slicer. Open **View → Sync slicers** and enable **Sync** and **Visible** for all four pages. Leave the snapshot, product portfolio and equipment slicers local.
+3. Choose **Insert → Buttons → Navigator → Page navigator**. Position it above the visuals. Copy it to the other three pages and test with **Ctrl+click** in Desktop.
+4. Select **Verna Oncology Facility** and visit each page. Verify the same plant appears. Inventory should retain **31 March 2026**. Clear the plant on one page and confirm it clears everywhere.
 
-<img width="3200" height="1800" alt="Module06_01" src="https://github.com/user-attachments/assets/ae20317f-7680-4b95-b653-a516a9e2219b" />
+## 2. Drill through from Production to Quality
+
+1. On **Quality**, click a blank area. Drag `DimProduct[ProductName]` into the page’s **Drill-through** field well. Turn **Keep all filters** off so production dates do not restrict test dates.
+2. Check for a Back button. If absent, choose **Insert → Buttons → Back**.
+3. On **Production**, select **Rejected Units**. Locate **Gemtaxa 1 g** in the matrix. With all plants selected, expect **9,959** rejected units across the three plan years.
+4. Right-click the product name and choose **Drill through → Quality**. Check the product filter. Expect **166 tests**, all passing. Production units and test results measure different events.
+5. Use **Ctrl+click** on Back. Restore Produced Units. Return to Quality and clear the product in the drill-through filter without removing the field. Confirm that Test Count returns to **7,484**.
+
+**If Drill through is missing**, use the same DimProduct field on both pages and right-click a product row instead of the total.
+
+<img width="100%" alt="From a production metric to quality results" src="https://github.com/user-attachments/assets/ae20317f-7680-4b95-b653-a516a9e2219b" />
 
 **📊 Infographic 06.01 — From a production metric to quality results**
 
@@ -34,14 +45,16 @@ Make plant comparisons consistent, add a path from production to quality and ver
 
 A slicer lets you choose what to view. A row-level security role limits which rows are returned when the role applies.
 
-1. Clear plant and product filters. Keep the three-year Production page filter and the March 2026 snapshot. Select **Modeling → Manage roles → New**. Name the role `Verna_Review`. Select **DimPlant**, switch to the DAX editor if needed and enter this rule.
+1. Clear plant, product and equipment selections. Keep the Production plan years and the 31 March 2026 inventory snapshot. Compare each page with the **All plants** column below.
+2. Choose **Modeling → Manage roles → New**. Name the role `Verna_Review`.
+3. Select **DimPlant**. In the DAX editor enter only this rule.
 
 ```DAX
 [PlantKey] = 3
 ```
 
-2. Save and select **Modeling → View as → Verna_Review**. Confirm that only Verna is available in the plant slicer. Compare the results below with your pages.
-3. Choose **Stop viewing**. Verify that the full totals return. The role restricts related fact rows. Other lookup lists can still display names from other plants because relationships filter in one direction.
+4. Save and select **Modeling → View as → Verna_Review**. Confirm that only Verna is available in the plant slicer. Compare the results below with your pages.
+5. Choose **Stop viewing**. Verify that the full totals return. The role restricts related fact rows. Other lookup lists can still display names from other plants because relationships filter in one direction.
 
 | Page | Verna check | All plants |
 |---|---:|---:|
@@ -50,11 +63,13 @@ A slicer lets you choose what to view. A row-level security role limits which ro
 | Quality · test count | 1,322 | 7,484 |
 | Downtime · stop events | 782 | 4,661 |
 
-<img width="3200" height="1800" alt="Module06_02" src="https://github.com/user-attachments/assets/5a6fa768-f63d-4ba4-9a50-fccd703c3686" />
+<img width="100%" alt="Verna role checks across four pages" src="https://github.com/user-attachments/assets/5a6fa768-f63d-4ba4-9a50-fccd703c3686" />
 
 **📊 Infographic 06.02 — Verna role checks across four pages**
 
 *Compare all four totals before and after applying Verna_Review. Which plant remains available in the slicer?*
+
+**If a page stays at the all-plant total**, check its PlantKey relationship. If totals remain low after **Stop viewing**, clear synced slicers and the Quality drill-through selection. A successful Desktop test does not assign anyone access in the Power BI service.
 
 ## ✅ Finish your report
 
@@ -64,4 +79,4 @@ A slicer lets you choose what to view. A row-level security role limits which ro
 
 ---
 
-[Project guide](README_v2.1.md) → [Self-assessment](MCQs_and_Assessment_v2.1.md)
+[Project guide](README.md) → [Self-assessment](MCQs_and_Assessment.md)

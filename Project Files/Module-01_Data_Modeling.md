@@ -17,7 +17,15 @@ Select **Home → Get data → Excel workbook**, open `NirvaanPharma_DW.xlsx`, s
 | Operational detail | DimWarehouse, DimQCTest, DimDeviationReason, DimEquipment, DimDowntimeReason |
 | Records to analyse | FactProduction, FactProductionPlan, FactInventorySnapshot, FactQualityTest, FactBatchDeviation, FactDowntime |
 
-Check that the first row contains field names. Use **Use First Row as Headers** only if you see Column1, Column2 and so on. Keep the exact sheet names. Set all relationship keys, unit counts and `DurationMinutes` to **Whole Number**, `InventoryValueINR` to **Fixed decimal number**, and `DimDate[Date]` and `DimBatch[ExpiryDate]` to **Date**. Keep numeric date keys as integers.
+In Power Query, check the headers. If they read Column1, Column2 and so on, select **Use First Row as Headers** once. Keep the sheet names unchanged. Select the data type icon beside each heading to apply the following types.
+
+| Fields | Data type |
+|---|---|
+| Relationship keys, including numeric date keys, unit counts and DurationMinutes | Whole number |
+| InventoryValueINR | Fixed decimal number |
+| DimDate[Date] and DimBatch[ExpiryDate] | Date |
+
+**Check** that a date key such as 20260331 stays numeric while its corresponding Date displays as 31 March 2026.
 
 ## 2. Add the missing plant to quality tests
 
@@ -30,7 +38,16 @@ Check that the first row contains field names. Use **Use First Row as Headers** 
 
 ## 3. Build the relationships
 
-Open **Model view → Manage relationships**. In this new project remove any automatically detected links outside the list below. Keep matching links. Create each missing pair with **one-to-many (1 to *)**, **Single** filter direction from dimension to target and **Active** selected. Each comma-separated target represents a separate relationship.
+### 3.1 Build one link first
+
+1. Open **Model view → Manage relationships**. Compare the detected links with both lists below. In this project, remove extra links and edit any incorrect ones. Keep correct links.
+2. Start with `DimPlant[PlantKey]` and `FactProduction[PlantKey]`. Choose **New** if the link is missing. Put DimPlant first and FactProduction second.
+3. Choose **One to many (1 to *)**, **Single** and **Active**. Save. The 1 belongs to the lookup table because each plant appears there once. Many production rows can share that plant.
+4. Check the solid line in Model view. If the dimension is shown second, the equivalent display is many-to-one with the **1** still at DimPlant.
+
+### 3.2 Complete the active links
+
+Follow the same steps for each target below. Each target needs its own link. Check off the first four rows before continuing. Together they account for **22** of the **30** active links.
 
 | One side | Many side | Number |
 |---|---|---:|
@@ -48,15 +65,13 @@ Open **Model view → Manage relationships**. In this new project remove any aut
 
 You should have **30 active relationships**. Leave PlantKey on DimBatch, DimEquipment and DimWarehouse unrelated to DimPlant. Extra routes can make filter paths ambiguous. Product filters do not reach downtime in this model.
 
-<img width="3200" height="1800" alt="Module01_01" src="https://github.com/user-attachments/assets/f5e0e920-b406-4ddc-b79b-8b7378778da5" />
+<img width="100%" alt="How plant filters reach the fact tables" src="https://github.com/user-attachments/assets/f5e0e920-b406-4ddc-b79b-8b7378778da5" />
 
 **📊 Infographic 01.01 — How plant filters reach the fact tables**
 
 *Follow the DimPlant row across all six facts. Which fact has no direct link to DimBatch?*
 
-<!-- END INFOGRAPHIC 01.01 -->
-
-### Add four alternative dates
+### 3.3 Add four alternative dates
 
 Create the next four links from `DimDate[DateKey]` with the same cardinality and direction. **Clear Make this relationship active** for each. Confirm that the four lines are dashed. A measure can use `USERELATIONSHIP` to switch the date it analyses without changing the default for other visuals.
 
@@ -69,21 +84,61 @@ Create the next four links from `DimDate[DateKey]` with the same cardinality and
 
 **Model check** · 11 dimensions + 6 facts, with 30 active and 4 inactive links. The plan has one row per month, plant and product. It has no batch or machine allocation. A batch filter therefore cannot narrow the plan.
 
-<img width="3200" height="1800" alt="Module01_02" src="https://github.com/user-attachments/assets/56c88e5d-b7d3-4e91-b4f5-a1f433d617cc" />
+<img width="100%" alt="Active and inactive date relationships" src="https://github.com/user-attachments/assets/56c88e5d-b7d3-4e91-b4f5-a1f433d617cc" />
 
 **📊 Infographic 01.02 — Active and inactive date relationships**
 
 *Trace deviation #1 from February to April. Which financial year counts its closure?*
 
-<!-- END INFOGRAPHIC 01.02 -->
+## 4. Set up the calendar and check the plant filter
 
-## 4. Prepare the calendar and test the model
+### 4.1 Mark the date table
 
-1. Select DimDate and choose **Table tools → Mark as date table** using `Date`. Select `CalendarYearMonth` and choose **Column tools → Sort by column → MonthSortKey**. Repeat for `FiscalYearMonth` by `FiscalPeriodSortKey` and `MonthNameShort` by `MonthNumber`. Create a hierarchy on `FiscalYear` and add `FiscalQuarter` then `FiscalYearMonth`. April is the first fiscal month.
-2. Rename the first report page **Production**. Add a slicer using `DimPlant[PlantName]` and a temporary table with `DimPlant[PlantName]`, **Sum** of `FactProduction[ProducedQtyUnits]` and **Count** of `FactQualityTest[QCResultID]`.
-3. Select **Verna Oncology Facility**. Expect **3,036,362 units** and **1,322 tests**. If one figure repeats across plants, check its PlantKey link and the slicer interaction.
-4. Clear the slicer, remove the temporary table and keep the slicer. In Model view, hide technical relationship keys from report view using **Hide in report view**. Keep descriptive fields, dates and equipment codes visible. Hidden keys remain available to DAX. Save the file.
+In **Table view**, select **DimDate → Table tools → Mark as date table**. Choose `Date` and confirm. The calendar uses actual dates. `DateKey` remains the number used in relationships.
+
+### 4.2 Put the months in order
+
+Select `MonthNameShort` in DimDate. Choose **Column tools → Sort by column → MonthNumber**. Repeat for the other rows.
+
+| Select | Sort by | Check the sequence |
+|---|---|---|
+| MonthNameShort | MonthNumber | Jan, Feb, Mar … Dec |
+| CalendarYearMonth | MonthSortKey | 2025-12, 2026-01, 2026-02 |
+| FiscalYearMonth | FiscalPeriodSortKey | M01 through M12 within each financial year |
+
+In **Report view**, rename the first page **Production**. Add a **Table** visual with `MonthNameShort`. Sort ascending. Check that January comes first. Remove this field before the plant test.
+
+### 4.3 Create the financial year hierarchy
+
+1. In the Data pane, right-click `DimDate[FiscalYear]` and select **Create hierarchy**. Rename the hierarchy **Fiscal Calendar**.
+2. Right-click `FiscalQuarter` and choose **Add to hierarchy → Fiscal Calendar**. Repeat for `FiscalYearMonth`.
+3. Expand the hierarchy and check the order **FiscalYear → FiscalQuarter → FiscalYearMonth**. April 2025 is month 01 of FY2025-26.
+
+### 4.4 Test the same plant in two fact tables
+
+With all dates included, place these fields in the temporary table. Use the menu beside each field to choose the calculation.
+
+| Field | Calculation | Why |
+|---|---|---|
+| DimPlant[PlantName] | Don’t summarize | Show one row per plant |
+| FactProduction[ProducedQtyUnits] | Sum | Add the units in all matching rows |
+| FactQualityTest[QCResultID] | Count | Count tests without adding their ID numbers |
+
+Check the total. Click a blank area, insert a **Slicer** and add `DimPlant[PlantName]`. Select **Verna Oncology Facility**.
+
+| Selection | Units produced | Tests |
+|---|---:|---:|
+| All plants | 17,925,083 | 7,484 |
+| Verna Oncology Facility | 3,036,362 | 1,322 |
+
+- **One figure repeats across plants.** Check that fact table’s active PlantKey link. For tests, also check the merge in Section 2.
+- **Neither figure changes.** Select the slicer, choose **Format → Edit interactions** and select **Filter** above the table.
+- **Production is 17,921,682.** Clear the fiscal year filter. That smaller total belongs to Module 02.
+
+### 4.5 Save the starting page
+
+Clear the slicer and confirm the full totals return. Delete only the temporary visual. Keep the plant slicer. In Model view, right-click technical keys such as PlantKey and ProductKey and choose **Hide in report view**. Keep names, dates and equipment codes visible. Hidden keys still work in DAX. Save the report.
 
 ---
 
-[Project guide](README_v2.1.md) → [Production performance](Module-02_Production_Analytics_v2.1.md)
+[Project guide](README.md) → [Production performance](Module-02_Production_Analytics.md)

@@ -6,19 +6,27 @@
 
 Frequent short stops and a few long stops can produce similar total losses. Compare the event count with total loss and average loss before you decide what to investigate.
 
+Start a blank **Downtime** page. Use all plants and dates for the main result. Infographic 05.01 uses a single financial year for a separate comparison.
+
 ## 1. Create the measures
 
 In `FactDowntime`, create each measure separately.
 
 ```DAX
 Stop Events = COUNTROWS(FactDowntime)
+```
 
+```DAX
 Lost Minutes = SUM(FactDowntime[DurationMinutes])
+```
 
+```DAX
 Average Minutes per Event = DIVIDE([Lost Minutes], [Stop Events])
 ```
 
 Format the average to two decimals. Use the event log throughout this page. Adding the production table's downtime field would combine two different records of losses.
+
+**Check immediately.** Add Stop Events, Lost Minutes and Average Minutes per Event to three cards. Divide 94,850 by 4,661. Your average should read **20.35**.
 
 ### Separate planned and unplanned losses
 
@@ -27,14 +35,18 @@ Create these measures in `FactDowntime`. For the contribution calculation, remov
 ```DAX
 Unplanned Minutes =
 CALCULATE([Lost Minutes], DimDowntimeReason[DowntimeCategory] = "Unplanned")
+```
 
+```DAX
 Unplanned % = DIVIDE([Unplanned Minutes], [Lost Minutes])
+```
 
+```DAX
 Reason Share % =
 DIVIDE([Lost Minutes], CALCULATE([Lost Minutes], REMOVEFILTERS(DimDowntimeReason[DowntimeReasonName])))
 ```
 
-<img width="3200" height="1800" alt="Module05_01" src="https://github.com/user-attachments/assets/87c94753-3a13-4973-a4c4-5b162572f2ba" />
+<img width="100%" alt="Planned and unplanned downtime" src="https://github.com/user-attachments/assets/87c94753-3a13-4973-a4c4-5b162572f2ba" />
 
 **📊 Infographic 05.01 — Planned and unplanned downtime**
 
@@ -42,19 +54,42 @@ DIVIDE([Lost Minutes], CALCULATE([Lost Minutes], REMOVEFILTERS(DimDowntimeReason
 
 ## 2. Build the Downtime page
 
-1. Create **Downtime**. Add slicers for `DimPlant[PlantName]` and `DimEquipment[EquipmentType]`.
-2. Add cards for Stop Events, Lost Minutes and Average Minutes per Event.
-3. Create a clustered bar chart. Put `DimDowntimeReason[DowntimeReasonName]` on the Y-axis and Lost Minutes on the X-axis. Add Stop Events, Average Minutes per Event and Reason Share % to Tooltips. Sort descending by Lost Minutes.
-4. Add a matrix with `DimEquipment[EquipmentCode]` and `DimEquipment[EquipmentName]` as nested rows. Add the three measures as values. Expand the rows and sort by Lost Minutes. The code helps distinguish machines with similar names.
-5. Select the reason chart and use **Format → Edit interactions** to set the matrix to **Filter**. Select a reason and check which machines contributed to that loss.
+### 2.1 Find the largest loss
 
-6. Add a stacked column chart with `DimDate[CalendarYearMonth]` on the X-axis, Lost Minutes on the Y-axis and `DimDowntimeReason[DowntimeCategory]` as legend. Sort by month ascending. Add an Unplanned % card and disable the chart interaction with this card so a category selection cannot distort the overall ratio.
+Keep the three cards. Add slicers for `DimPlant[PlantName]` and `DimEquipment[EquipmentType]`. Leave both clear.
+
+| Visual | Placement |
+|---|---|
+| Clustered bar | Y-axis DimDowntimeReason[DowntimeReasonName], X-axis Lost Minutes |
+| Bar chart tooltips | Stop Events, Average Minutes per Event, Reason Share % |
+| Matrix rows | DimEquipment[EquipmentCode] followed by DimEquipment[EquipmentName] |
+| Matrix values | Stop Events, Lost Minutes, Average Minutes per Event |
+
+1. Sort the bar chart by **Lost Minutes descending**. Expand the matrix rows and sort by the same measure.
+2. Select the chart and choose **Format → Edit interactions**. Above the matrix choose **Filter**, then exit interaction editing.
+3. Click **Product Changeover**. Check that the matrix shows the contributing machines. Click the bar again to clear it.
+
+### 2.2 Compare planned and unplanned losses
+
+1. Add a **stacked column chart** with DimDate[CalendarYearMonth] on the X-axis, Lost Minutes on the Y-axis and DimDowntimeReason[DowntimeCategory] in Legend. Sort by month ascending.
+2. Add an **Unplanned %** card. Select the monthly chart and choose **Format → Edit interactions → None** above this card. Exit interaction editing. This keeps the ratio stable when clicking a single category.
+3. To reproduce Infographic 05.01, temporarily place `DimDate[FiscalYear]` under **Filters on this page** and choose **FY2025-26**. Hover over November 2025. Expect **2,839 unplanned minutes** and **69.10%** on the annual card.
+4. Remove the temporary fiscal year filter before checking the full dataset.
 
 ## ✅ Check your result
 
-Clear all selections. Expect **4,661 events**, **94,850 lost minutes** and **20.35 minutes per event**. **Product Changeover** leads with **10,576** lost minutes, followed by **Line Speed Loss** with **10,405**. Product Changeover contributes **11.15%** of the total. To check the split, place category and Lost Minutes in a temporary table. Expect **28,716 planned** and **66,134 unplanned** minutes (**69.72%** unplanned). If the same total appears on every bar, check the relationship using DowntimeReasonKey.
+Clear both slicers and all selected chart marks. For the category split, use a temporary table with DowntimeCategory and Lost Minutes.
 
-<img width="3200" height="1800" alt="Module05_02" src="https://github.com/user-attachments/assets/47e78cb7-d4c0-4661-9f79-9613c0ab47b4" />
+| Check | Expected across all dates |
+|---|---|
+| Planned and unplanned | 28,716 + 66,134 = 94,850 minutes |
+| Unplanned share | 69.72% |
+| Largest contributor | Product Changeover, 10,576 minutes and 11.15% |
+| Second largest | Line Speed Loss, 10,405 minutes |
+
+**If the same total repeats**, check the active DowntimeReasonKey link. If the card still shows 69.10%, remove the year filter. Delete the temporary table.
+
+<img width="100%" alt="Frequency and duration of equipment losses" src="https://github.com/user-attachments/assets/47e78cb7-d4c0-4661-9f79-9613c0ab47b4" />
 
 **📊 Infographic 05.02 — Frequency and duration of equipment losses**
 
@@ -66,4 +101,4 @@ Select Product Changeover and record the top equipment code, event count and ave
 
 ---
 
-[Project guide](README_v2.1.md) → [Connect and test the report](Module-06_Project_Consolidation_v2.1.md)
+[Project guide](README.md) → [Connect and test the report](Module-06_Project_Consolidation.md)

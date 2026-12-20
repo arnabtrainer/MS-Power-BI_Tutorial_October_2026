@@ -6,25 +6,39 @@
 
 Use the **Production** page from Module 1. AOP means Annual Operating Plan. Compare output with the monthly target at plant or product level. The planned quantity on each production record describes execution planning and can differ from AOP.
 
+**Start here.** Clear the plant slicer. Leave dates unrestricted until the first check. Use a temporary **Table** visual to check each set of measures before designing the charts.
+
 ## 1. Measure production and quality
 
 Create each expression separately using **New measure** in `FactProduction`. Keep these measures together for the field parameter in Module 6.
 
 ```DAX
 Produced Units = SUM(FactProduction[ProducedQtyUnits])
+```
 
+```DAX
 Good Units = SUM(FactProduction[GoodQtyUnits])
+```
 
+```DAX
 Rejected Units = SUM(FactProduction[RejectedQtyUnits])
+```
 
+```DAX
 Yield % = DIVIDE([Good Units], [Produced Units])
+```
 
+```DAX
 Rejection % = DIVIDE([Rejected Units], [Produced Units])
+```
 
+```DAX
 Total Batches = DISTINCTCOUNT(FactProduction[BatchKey])
 ```
 
 Divide totals to give each unit equal weight. A batch can appear on several lines or dates. Its distinct count across months can be smaller than the sum of monthly counts.
+
+Add all six measures to the temporary table without any row labels. Format Yield % and Rejection % as percentages with two decimals. They should add up to 100%.
 
 **Check before applying dates** · 2,506 production rows represent **1,500 batches**. Good units (17,379,981) plus rejected units (545,102) equal **17,925,083** produced. Yield is **96.96%** and rejection is **3.04%**.
 
@@ -34,15 +48,23 @@ Create these measures in `FactProductionPlan`.
 
 ```DAX
 AOP Units = SUM(FactProductionPlan[PlannedProductionUnits])
+```
 
+```DAX
 AOP Variance = [Produced Units] - [AOP Units]
+```
 
+```DAX
 AOP Achievement % = DIVIDE([Produced Units], [AOP Units])
 ```
 
-Add `DimDate[FiscalYear]` to **Filters on this page**. Select **FY2023-24, FY2024-25 and FY2025-26**. Keep that filter in place. The plan ends in March 2026. The extra 3,401 units on 1 April 2026 belong outside this comparison. Use fields from the shared dimensions for all comparisons. A daily view would place the monthly plan on the first day.
+1. Drag the standalone `DimDate[FiscalYear]` field into **Filters on this page**. Use **Basic filtering** and select FY2023-24, FY2024-25 and FY2025-26. Keep this filter on Production only.
+2. In the temporary table, keep Produced Units and add FiscalYear, AOP Units, AOP Variance and AOP Achievement %. Sort FiscalYear ascending. A negative variance means production fell short.
+3. Check that output changes to **17,921,682**. The plan ends in March 2026, excluding 3,401 units produced on 1 April 2026.
 
-<img width="3200" height="1800" alt="Module02_01" src="https://github.com/user-attachments/assets/41657072-7576-4800-9181-d1ace939e8c7" />
+The plan uses the first day of each month. Compare by month, plant or product. A daily view would assign the whole plan to one day.
+
+<img width="100%" alt="Annual Operating Plan versus actual output" src="https://github.com/user-attachments/assets/41657072-7576-4800-9181-d1ace939e8c7" />
 
 **📊 Infographic 02.01 — Annual Operating Plan versus actual output**
 
@@ -55,11 +77,15 @@ In `FactProduction`, add the following measures. The fiscal calculation uses the
 ```DAX
 Previous Year Production =
 CALCULATE([Produced Units], SAMEPERIODLASTYEAR(DimDate[Date]))
+```
 
+```DAX
 Production YoY % =
 VAR Prior = [Previous Year Production]
 RETURN DIVIDE([Produced Units] - Prior, Prior)
+```
 
+```DAX
 Production FYTD =
 VAR LastDay = MAX(DimDate[Date])
 VAR FirstDay = DATE(YEAR(LastDay) - IF(MONTH(LastDay) < 4, 1, 0), 4, 1)
@@ -68,7 +94,9 @@ RETURN
         HASONEVALUE(DimDate[FiscalYear]),
         CALCULATE([Produced Units], FILTER(ALL(DimDate), DimDate[Date] >= FirstDay && DimDate[Date] <= LastDay))
     )
+```
 
+```DAX
 Released Batches =
 CALCULATE(
     [Total Batches],
@@ -79,13 +107,15 @@ CALCULATE(
 
 A release key of −1 indicates no valid release date. The release measure follows release dates while Produced Units follows manufacture dates. The same period can cover different batches.
 
-<img width="3200" height="1800" alt="Module02_02" src="https://github.com/user-attachments/assets/52933d9e-e8ae-4bc8-a2d1-923edf133497" />
+<img width="100%" alt="Monthly growth and fiscal year-to-date output" src="https://github.com/user-attachments/assets/52933d9e-e8ae-4bc8-a2d1-923edf133497" />
 
 **📊 Infographic 02.02 — Monthly growth and fiscal year-to-date output**
 
 *Compare March with the full financial year. Why can March improve while annual output falls?*
 
 ## 4. Build the page
+
+Keep the temporary table until the final checks. Click a blank area before adding each visual. Put slicers and cards above the chart and matrix.
 
 | Visual | Setup |
 |---|---|
@@ -96,7 +126,9 @@ A release key of −1 indicates no valid release date. The release measure follo
 
 ## ✅ Validate and interpret
 
-Create a temporary table by `DimDate[FiscalYearMonth]` with the time measures. Use the corresponding month row for the last check.
+1. Read the total on your temporary table with all three plan years selected.
+2. Add Previous Year Production, Production YoY %, Production FYTD and Released Batches. Select **FY2025-26** in the slicer. Check the annual row.
+3. Replace FiscalYear in the table with `DimDate[FiscalYearMonth]`. Read the **M12** row for March. Leave the slicer on FY2025-26.
 
 | Selection | Expected result |
 |---|---|
@@ -104,8 +136,12 @@ Create a temporary table by `DimDate[FiscalYearMonth]` with the time measures. U
 | FY2025-26 | 5,510,080 produced versus 6,366,879 a year earlier. Growth −13.46%. |
 | March 2026 (FY2025-26 M12) | 675,800 produced, 703,037 planned, FYTD 5,510,080, YoY +17.49%, 54 batches released. |
 
+**If FYTD is blank**, select one financial year. A total spanning several years is intentionally blank. If AOP repeats by product, check the DimProduct link to FactProductionPlan. If releases follow manufacture dates, check the inactive ReleaseDateKey link and the Released Batches formula.
+
+**Format the variance.** Select the matrix and open the menu for AOP Variance under Values. Choose **Conditional formatting → Font color → Rules** and colour values below zero red.
+
 A strong March can coexist with a decline for the full year. Select **Oncology**, identify the largest product shortfall and compare its yield with the portfolio yield. Clear the slicers, remove the temporary table and save. Keep the three-year page filter.
 
 ---
 
-[Project guide](README_v2.1.md) → [Inventory and expiry](Module-03_Inventory_and_Expiry_v2.1.md)
+[Project guide](README.md) → [Inventory and expiry](Module-03_Inventory_and_Expiry.md)
