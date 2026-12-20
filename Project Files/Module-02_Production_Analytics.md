@@ -42,15 +42,11 @@ AOP Achievement % = DIVIDE([Produced Units], [AOP Units])
 
 Add `DimDate[FiscalYear]` to **Filters on this page**. Select **FY2023-24, FY2024-25 and FY2025-26**. Keep that filter in place. The plan ends in March 2026. The extra 3,401 units on 1 April 2026 belong outside this comparison. Use fields from the shared dimensions for all comparisons. A daily view would place the monthly plan on the first day.
 
-<!-- INFOGRAPHIC PLACEHOLDER 02.01 | Infographics/Module02_01.png -->
+<img width="3200" height="1800" alt="Module02_01" src="https://github.com/user-attachments/assets/41657072-7576-4800-9181-d1ace939e8c7" />
 
 **📊 Infographic 02.01 — Annual Operating Plan versus actual output**
 
-![Annual Operating Plan versus actual output](Infographics/Module02_01.png)
-
 *Compare the three annual variances. Which financial year accounts for the largest shortfall?*
-
-<!-- END INFOGRAPHIC 02.01 -->
 
 ## 3. Compare years and release dates
 
@@ -83,15 +79,11 @@ CALCULATE(
 
 A release key of −1 indicates no valid release date. The release measure follows release dates while Produced Units follows manufacture dates. The same period can cover different batches.
 
-<!-- INFOGRAPHIC PLACEHOLDER 02.02 | Infographics/Module02_02.png -->
+<img width="3200" height="1800" alt="Module02_02" src="https://github.com/user-attachments/assets/52933d9e-e8ae-4bc8-a2d1-923edf133497" />
 
 **📊 Infographic 02.02 — Monthly growth and fiscal year-to-date output**
 
-![Monthly growth and fiscal year-to-date output](Infographics/Module02_02.png)
-
 *Compare March with the full financial year. Why can March improve while annual output falls?*
-
-<!-- END INFOGRAPHIC 02.02 -->
 
 ## 4. Build the page
 
