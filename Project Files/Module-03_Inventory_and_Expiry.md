@@ -6,11 +6,9 @@
 
 Inventory is a balance. If the same 100 units remain at two month ends, adding the snapshots would show 200. Use one snapshot and evaluate expiry against that historical date so your result remains reproducible.
 
-<!-- INFOGRAPHIC PLACEHOLDER 03.01 | Infographics/Module03_01.png -->
+<img width="3200" height="1800" alt="Module03_01" src="https://github.com/user-attachments/assets/dd580077-bab1-4de9-a7b1-b3e96d1d1b79" />
 
 **📊 Infographic 03.01 — One snapshot per closing balance**
-
-<img width="3200" height="1800" alt="Module03_01" src="https://github.com/user-attachments/assets/dd580077-bab1-4de9-a7b1-b3e96d1d1b79" />
 
 *Follow the three month-end balances. Which figure answers how much stock remained on 31 March?*
 
@@ -79,11 +77,9 @@ DIVIDE([Expiry Risk Value], CALCULATE([Stock INR], REMOVEFILTERS(FactInventorySn
 
 Treat the result as inventory exposure. Actual losses depend on subsequent use, returns and recovery.
 
-<!-- INFOGRAPHIC PLACEHOLDER 03.02 | Infographics/Module03_02.png -->
+<img width="3200" height="1800" alt="Module03_02" src="https://github.com/user-attachments/assets/f78fd6bc-eb78-46aa-b8ef-c010dc79e5c9" />
 
 **📊 Infographic 03.02 — Expiry bands and inventory value at risk**
-
-<img width="3200" height="1800" alt="Module03_02" src="https://github.com/user-attachments/assets/f78fd6bc-eb78-46aa-b8ef-c010dc79e5c9" />
 
 *Trace batch NPKAL24110091 from the snapshot date to expiry. Which band should contain its units?*
 
