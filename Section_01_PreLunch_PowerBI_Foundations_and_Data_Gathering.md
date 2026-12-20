@@ -396,19 +396,19 @@ D. JSON can only contain one column <br>
 
 </details>
 
-### 🔴 Q6. Which file is used for the XML demonstration in this session?
+### 🔴 Q6. What are the full forms of XML and JSON?
 
-A. `iris.xml` <br>
-B. `food.xml` <br>
-C. `Revenue.xml` <br>
-D. `MyEmployee.xml` <br>
+A. XML – Extended Markup Language; JSON – Java Standard Object Notation <br>
+B. XML – Extensible Markup Language; JSON – JavaScript Object Notation <br>
+C. XML – External Markup Language; JSON – Java Serialized Object Notation <br>
+D. XML – Extra Markup Language; JSON – JavaScript Online Notation <br>
 
 <details>
 <summary><b>Answer & Explanation</b></summary>
 
-**Answer: B. `food.xml`**
+**Answer: B. `XML – Extensible Markup Language; JSON – JavaScript Object Notation`**
 
-**Explanation:** `DataSources/food.xml` is the selected XML source for demonstrating hierarchical XML import.
+**Explanation:** These are the valid full forms.
 
 </details>
 
