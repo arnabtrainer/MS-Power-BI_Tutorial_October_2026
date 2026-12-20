@@ -24,15 +24,11 @@ Make plant comparisons consistent, add a path from production to quality and ver
 2. On **Production**, right-click a product name in the matrix, such as **Gemtaxa 1 g**, and choose **Drill through → Quality**. Confirm the product in the drill-through filter and check the test count.
 3. Use **Ctrl+click** on Back. Reopen Quality and clear any remaining product filter before reviewing all products. If the drill-through choice was missing, confirm both pages use the same DimProduct field.
 
-<!-- INFOGRAPHIC PLACEHOLDER 06.01 | Infographics/Module06_01.png -->
+<img width="3200" height="1800" alt="Module06_01" src="https://github.com/user-attachments/assets/ae20317f-7680-4b95-b653-a516a9e2219b" />
 
 **📊 Infographic 06.01 — From a production metric to quality results**
 
-![From a production metric to quality results](Infographics/Module06_01.png)
-
 *Follow Gemtaxa 1 g from the production matrix to the Quality page. Which field carries the product selection?*
-
-<!-- END INFOGRAPHIC 06.01 -->
 
 ## 3. Test a plant role in Desktop
 
@@ -54,15 +50,11 @@ A slicer lets you choose what to view. A row-level security role limits which ro
 | Quality · test count | 1,322 | 7,484 |
 | Downtime · stop events | 782 | 4,661 |
 
-<!-- INFOGRAPHIC PLACEHOLDER 06.02 | Infographics/Module06_02.png -->
+<img width="3200" height="1800" alt="Module06_02" src="https://github.com/user-attachments/assets/5a6fa768-f63d-4ba4-9a50-fccd703c3686" />
 
 **📊 Infographic 06.02 — Verna role checks across four pages**
 
-![Verna role checks across four pages](Infographics/Module06_02.png)
-
 *Compare all four totals before and after applying Verna_Review. Which plant remains available in the slicer?*
-
-<!-- END INFOGRAPHIC 06.02 -->
 
 ## ✅ Finish your report
 
