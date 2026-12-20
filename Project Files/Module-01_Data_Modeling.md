@@ -48,11 +48,9 @@ Open **Model view → Manage relationships**. In this new project remove any aut
 
 You should have **30 active relationships**. Leave PlantKey on DimBatch, DimEquipment and DimWarehouse unrelated to DimPlant. Extra routes can make filter paths ambiguous. Product filters do not reach downtime in this model.
 
-<!-- INFOGRAPHIC PLACEHOLDER 01.01 | Infographics/Module01_01.png -->
+<img width="3200" height="1800" alt="Module01_01" src="https://github.com/user-attachments/assets/f5e0e920-b406-4ddc-b79b-8b7378778da5" />
 
 **📊 Infographic 01.01 — How plant filters reach the fact tables**
-
-![How plant filters reach the fact tables](Infographics/Module01_01.png)
 
 *Follow the DimPlant row across all six facts. Which fact has no direct link to DimBatch?*
 
@@ -71,11 +69,9 @@ Create the next four links from `DimDate[DateKey]` with the same cardinality and
 
 **Model check** · 11 dimensions + 6 facts, with 30 active and 4 inactive links. The plan has one row per month, plant and product. It has no batch or machine allocation. A batch filter therefore cannot narrow the plan.
 
-<!-- INFOGRAPHIC PLACEHOLDER 01.02 | Infographics/Module01_02.png -->
+<img width="3200" height="1800" alt="Module01_02" src="https://github.com/user-attachments/assets/56c88e5d-b7d3-4e91-b4f5-a1f433d617cc" />
 
 **📊 Infographic 01.02 — Active and inactive date relationships**
-
-![Active and inactive date relationships](Infographics/Module01_02.png)
 
 *Trace deviation #1 from February to April. Which financial year counts its closure?*
 
