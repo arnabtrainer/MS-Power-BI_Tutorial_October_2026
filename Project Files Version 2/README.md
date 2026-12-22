@@ -91,13 +91,13 @@ Keep the `assets` folder beside the Markdown files. The two supplied screenshots
 
 The supplied `NirvaanPharma_DW.xlsx` contains **28 worksheets: 16 dimensions, 7 facts and 5 documentation sheets**. The six-module tutorial deliberately imports only 17 data sheets. Keep the remaining sheets in the source workbook for optional extensions; do not load them merely to match the workbook count.
 
-| Category | Source | Imported | Not imported |
-|---|---:|---:|---:|
-| Dimensions | 16 | 11 | 5 |
-| Facts | 7 | 6 | 1 |
-| Data tables | 23 | 17 | 6 |
-| Documentation | 5 | 0 | 5 |
-| **All worksheets** | **28** | **17** | **11** |
+| No. | Category | Source | Imported | Not imported |
+|---:|---|---:|---:|---:|
+| 1 | Dimensions | 16 | 11 | 5 |
+| 2 | Facts | 7 | 6 | 1 |
+| 3 | Data tables | 23 | 17 | 6 |
+| 4 | Documentation | 5 | 0 | 5 |
+| * | **All worksheets** | **28** | **17** | **11** |
 
 Module 06 creates the disconnected `Production Metric` helper table inside Power BI, not in Excel. The final model therefore has 18 tables and 34 relationships if no other tables are added.
 
@@ -105,57 +105,57 @@ Counts below exclude headers and include any Not Applicable members. Description
 
 ### Dimension catalogue
 
-| Worksheet | Rows | Columns | Lookup key | Purpose and workbook notes | Analytical modules / status |
-|---|---:|---:|---|---|---|
-| `DimDate` | 2,557 | 23 | DateKey | Calendar + Indian fiscal calendar (Apr-Mar), 01-Apr-2022 to 31-Mar-2029. Mark as the date table. Extends to 2029 so batch expiry dates are covered. | 02–05 |
-| `DimTherapeuticArea` | 7 | 4 | TherapeuticAreaKey | Top level of the snowflaked product branch. | 02 |
-| `DimProductForm` | 11 | 5 | ProductFormKey | Middle level of the product snowflake. Flatten into DimProduct as an exercise. | 02 |
-| `DimProduct` | 45 | 17 | ProductKey | SKU master. 45 rows including the -1 Not Applicable member. | 02–04, 06 |
-| `DimBatch` | 1,501 | 13 | BatchKey | Batch / lot master. Degenerate-style dimension carrying three date keys - the basis of the role-playing date exercise. | 02–05 |
-| `DimPlant` | 5 | 9 | PlantKey | Four manufacturing sites. | 02–06 |
-| `DimEquipment` | 102 | 8 | EquipmentKey | PARENT-CHILD hierarchy: Plant > Block > Line > Machine via ParentEquipmentKey. | 05; production model |
-| `DimWarehouse` | 17 | 8 | WarehouseKey | Storage locations by plant, storage type and stock status (Released / Quarantine / Rejected). | 03 |
-| `DimShift` | 4 | 6 | ShiftKey | Three shifts per day. | Not used — Shift-wise productivity and downtime |
-| `DimOperator` | 90 | 9 | OperatorKey | Second PARENT-CHILD hierarchy: Plant Head > Department Manager > Operator via ParentOperatorKey. | Not used — Workforce and analyst analysis; parent-child hierarchy |
-| `DimSupplier` | 30 | 12 | SupplierKey | SLOWLY CHANGING DIMENSION TYPE 2. SupplierID is the natural key, SupplierKey the surrogate. Use RowStartDate / RowEndDate / IsCurrentRow. | Not used — Supplier risk and SCD Type 2 |
-| `DimMaterial` | 21 | 9 | MaterialKey | Raw and packaging material master. Links to DimSupplier on the natural key SupplierID. | Not used — Raw/packaging material cost and procurement |
-| `DimCustomer` | 17 | 10 | CustomerKey | Dispatch destinations: hospitals, distributors, government tenders, export accounts. | Not used — Dispatch destination analysis |
-| `DimQCTest` | 9 | 8 | QCTestKey | QC test master with specification limits. | 04 |
-| `DimDeviationReason` | 11 | 6 | DeviationReasonKey | Reason codes for the deviation BRIDGE table. | 04 |
-| `DimDowntimeReason` | 11 | 6 | DowntimeReasonKey | Downtime reason codes classified for OEE analysis. | 05 |
+| No. | Worksheet | Rows | Columns | Lookup key | Purpose and workbook notes | Analytical modules / status |
+|---:|---|---:|---:|---|---|---|
+| 1 | `DimDate` | 2,557 | 23 | DateKey | Calendar + Indian fiscal calendar (Apr-Mar), 01-Apr-2022 to 31-Mar-2029. Mark as the date table. Extends to 2029 so batch expiry dates are covered. | 02–05 |
+| 2 | `DimTherapeuticArea` | 7 | 4 | TherapeuticAreaKey | Top level of the snowflaked product branch. | 02 |
+| 3 | `DimProductForm` | 11 | 5 | ProductFormKey | Middle level of the product snowflake. Flatten into DimProduct as an exercise. | 02 |
+| 4 | `DimProduct` | 45 | 17 | ProductKey | SKU master. 45 rows including the -1 Not Applicable member. | 02–04, 06 |
+| 5 | `DimBatch` | 1,501 | 13 | BatchKey | Batch / lot master. Degenerate-style dimension carrying three date keys - the basis of the role-playing date exercise. | 02–05 |
+| 6 | `DimPlant` | 5 | 9 | PlantKey | Four manufacturing sites. | 02–06 |
+| 7 | `DimEquipment` | 102 | 8 | EquipmentKey | PARENT-CHILD hierarchy: Plant > Block > Line > Machine via ParentEquipmentKey. | 05; production model |
+| 8 | `DimWarehouse` | 17 | 8 | WarehouseKey | Storage locations by plant, storage type and stock status (Released / Quarantine / Rejected). | 03 |
+| 9 | `DimShift` | 4 | 6 | ShiftKey | Three shifts per day. | Not used — Shift-wise productivity and downtime |
+| 10 | `DimOperator` | 90 | 9 | OperatorKey | Second PARENT-CHILD hierarchy: Plant Head > Department Manager > Operator via ParentOperatorKey. | Not used — Workforce and analyst analysis; parent-child hierarchy |
+| 11 | `DimSupplier` | 30 | 12 | SupplierKey | SLOWLY CHANGING DIMENSION TYPE 2. SupplierID is the natural key, SupplierKey the surrogate. Use RowStartDate / RowEndDate / IsCurrentRow. | Not used — Supplier risk and SCD Type 2 |
+| 12 | `DimMaterial` | 21 | 9 | MaterialKey | Raw and packaging material master. Links to DimSupplier on the natural key SupplierID. | Not used — Raw/packaging material cost and procurement |
+| 13 | `DimCustomer` | 17 | 10 | CustomerKey | Dispatch destinations: hospitals, distributors, government tenders, export accounts. | Not used — Dispatch destination analysis |
+| 14 | `DimQCTest` | 9 | 8 | QCTestKey | QC test master with specification limits. | 04 |
+| 15 | `DimDeviationReason` | 11 | 6 | DeviationReasonKey | Reason codes for the deviation BRIDGE table. | 04 |
+| 16 | `DimDowntimeReason` | 11 | 6 | DowntimeReasonKey | Downtime reason codes classified for OEE analysis. | 05 |
 
 ### Fact catalogue
 
-| Worksheet | Rows | Columns | Business grain / type | Purpose and workbook notes | Analytical modules / status |
-|---|---:|---:|---|---|---|
-| `FactProduction` | 2,506 | 17 | Production record (batch, line, shift) | TRANSACTIONAL fact. Grain: one batch on one line in one shift. Carries three date keys (Manufacture / Release / Expiry) for the role-playing exercise. | 02, 03 guided lab, 06 |
-| `FactProductionPlan` | 1,112 | 6 | Month × plant × product | Monthly plan at product x plant grain - COARSER than FactProduction. Use for plan-vs-actual across mismatched granularity. | 02, 06 |
-| `FactInventorySnapshot` | 15,213 | 9 | Month-end inventory record | PERIODIC SNAPSHOT fact, month-end. QtyOnHandUnits and InventoryValueINR are SEMI-ADDITIVE: additive across product / plant / warehouse, NOT across time. | 03, 06 |
-| `FactInventoryMovement` | 18,175 | 13 | Inventory movement transaction | TRANSACTIONAL inventory fact. Signed quantities (In positive, Out negative). Cumulative movements reconcile exactly to the snapshot. | Not used — Receipts, issues, dispatches and snapshot reconciliation |
-| `FactQualityTest` | 7,484 | 10 | Individual QC result | QC results by batch and test. ResultValue is blank for pass/fail-only tests. | 04, 06 |
-| `FactDowntime` | 4,661 | 8 | Downtime event | Event-level downtime in minutes, by equipment, shift and reason. | 05, 06 |
-| `FactBatchDeviation` | 460 | 10 | Deviation case / bridge record | BRIDGE / many-to-many: one batch can raise several deviations, one reason spans many batches. | 04 |
+| No. | Worksheet | Rows | Columns | Business grain / type | Purpose and workbook notes | Analytical modules / status |
+|---:|---|---:|---:|---|---|---|
+| 1 | `FactProduction` | 2,506 | 17 | Production record (batch, line, shift) | TRANSACTIONAL fact. Grain: one batch on one line in one shift. Carries three date keys (Manufacture / Release / Expiry) for the role-playing exercise. | 02, 03 guided lab, 06 |
+| 2 | `FactProductionPlan` | 1,112 | 6 | Month × plant × product | Monthly plan at product x plant grain - COARSER than FactProduction. Use for plan-vs-actual across mismatched granularity. | 02, 06 |
+| 3 | `FactInventorySnapshot` | 15,213 | 9 | Month-end inventory record | PERIODIC SNAPSHOT fact, month-end. QtyOnHandUnits and InventoryValueINR are SEMI-ADDITIVE: additive across product / plant / warehouse, NOT across time. | 03, 06 |
+| 4 | `FactInventoryMovement` | 18,175 | 13 | Inventory movement transaction | TRANSACTIONAL inventory fact. Signed quantities (In positive, Out negative). Cumulative movements reconcile exactly to the snapshot. | Not used — Receipts, issues, dispatches and snapshot reconciliation |
+| 5 | `FactQualityTest` | 7,484 | 10 | Individual QC result | QC results by batch and test. ResultValue is blank for pass/fail-only tests. | 04, 06 |
+| 6 | `FactDowntime` | 4,661 | 8 | Downtime event | Event-level downtime in minutes, by equipment, shift and reason. | 05, 06 |
+| 7 | `FactBatchDeviation` | 460 | 10 | Deviation case / bridge record | BRIDGE / many-to-many: one batch can raise several deviations, one reason spans many batches. | 04 |
 
 ### Supporting documentation worksheets
 
-| Worksheet | Rows | Purpose |
-|---|---:|---|
-| `00_Readme` | 13 | Dataset instructions |
-| `01_TableOverview` | 23 | Table catalogue and counts |
-| `02_ModelGuide` | 39 | Original suggested relationships |
-| `03_LabExercises` | 20 | Optional lab exercises |
-| `04_DataDictionary` | 226 | Column descriptions and suggested data types |
+| No. | Worksheet | Rows | Purpose |
+|---:|---|---:|---|
+| 1 | `00_Readme` | 13 | Dataset instructions |
+| 2 | `01_TableOverview` | 23 | Table catalogue and counts |
+| 3 | `02_ModelGuide` | 39 | Original suggested relationships |
+| 4 | `03_LabExercises` | 20 | Optional lab exercises |
+| 5 | `04_DataDictionary` | 226 | Column descriptions and suggested data types |
 
 ### Optional extensions (outside the six-module session)
 
-| Unused table | Why excluded | Future exercise |
-|---|---|---|
-| `DimShift` | No shift-level reporting | Shift-wise productivity and downtime |
-| `DimOperator` | No employee-level reporting | Workforce and analyst analysis; parent-child hierarchy |
-| `DimSupplier` | No supplier analytics | Supplier risk and SCD Type 2 |
-| `DimMaterial` | No procurement analytics | Raw/packaging material cost and procurement |
-| `DimCustomer` | No customer-level reporting | Dispatch destination analysis |
-| `FactInventoryMovement` | Module 03 uses periodic balances, not movement transactions | Receipts, issues, dispatches and snapshot reconciliation |
+| No. | Unused table | Why excluded | Future exercise |
+|---:|---|---|---|
+| 1 | `DimShift` | No shift-level reporting | Shift-wise productivity and downtime |
+| 2 | `DimOperator` | No employee-level reporting | Workforce and analyst analysis; parent-child hierarchy |
+| 3 | `DimSupplier` | No supplier analytics | Supplier risk and SCD Type 2 |
+| 4 | `DimMaterial` | No procurement analytics | Raw/packaging material cost and procurement |
+| 5 | `DimCustomer` | No customer-level reporting | Dispatch destination analysis |
+| 6 | `FactInventoryMovement` | Module 03 uses periodic balances, not movement transactions | Receipts, issues, dispatches and snapshot reconciliation |
 
 The workbook describes cumulative movements as reconciling to snapshots; validate this in a separate exercise before relying on it. SupplierID is a natural key with historical versions, so do not assume it is unique in DimSupplier.
 
