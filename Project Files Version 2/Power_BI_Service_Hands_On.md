@@ -100,6 +100,7 @@ A subscription follows a schedule. An alert responds to a condition. Report aler
 - [ ] I can explain how to refresh imported data and check refresh history.
 - [ ] I can distinguish sharing, row-level security, subscriptions and alerts.
 
-Remove any practice schedules, alerts or subscriptions you no longer need.
+## 🟤 YouTube Video Tutorial Link
+* https://www.youtube.com/watch?v=EGNUfv-J_co&list=PL6Omre3duO-Oy8WsplPPwImWWy428RwoX
 
 **Microsoft Learn** · [Service basics](https://learn.microsoft.com/en-us/power-bi/fundamentals/service-get-started) · [Scheduled refresh](https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-scheduled-refresh) · [Row-level security](https://learn.microsoft.com/en-us/power-bi/enterprise/service-admin-rls) · [Report alerts](https://learn.microsoft.com/en-us/power-bi/explore-reports/business-user-set-alerts)
