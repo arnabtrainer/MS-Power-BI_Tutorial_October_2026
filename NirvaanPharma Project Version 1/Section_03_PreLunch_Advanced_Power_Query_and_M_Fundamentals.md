@@ -360,19 +360,19 @@ Unpivot turns headings such as Jan and Feb into values in an attribute column.
 
 </details>
 
-### 🔴 Q6. When is the Folder connector particularly useful?
+### 🔴 Q6. Which language is primarily used by Power Query for data transformation in Microsoft Power BI?
 
-A. When repeatedly combining similarly structured files <br>
-B. When creating a DAX measure <br>
-C. When designing a dashboard background <br>
-D. When defining row-level security <br>
+A. DAX (Data Analysis Expressions) <br>
+B. SQL (Structured Query Language) <br>
+C. M (Power Query Formula Language) <br>
+D. VBA (Visual Basic for Applications) <br>
 
 <details>
 <summary><b>Answer & Explanation</b></summary>
 
-**A. When repeatedly combining similarly structured files**
+**C. M (Power Query Formula Language)**
 
-The sample transformation can be applied to each compatible file in the folder.
+M language stands for Mashup language.
 
 </details>
 
